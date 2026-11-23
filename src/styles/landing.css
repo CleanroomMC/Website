@@ -44,13 +44,13 @@ body{margin:0;background:var(--sky-000);color:var(--ink);font-family:var(--font-
 .soon:hover,.soon:focus{z-index:100}
 .soon:hover::before,.soon:focus::before{opacity:1}
 .soon:hover::after,.soon:focus::after{display:block}
-.soon > .tile{position:relative;z-index:2;transition:transform var(--dur-3) var(--ease-aero);box-shadow:0 0 0 3px #fff3cf,0 0 28px 8px #ffc247e6,0 0 72px 20px #ffb000a6;animation:soon-glow 1.6s ease-in-out infinite}
-@keyframes soon-glow{0%,100%{transform:scale(1)}50%{transform:scale(1.015);box-shadow:0 0 0 4px #ffffff,0 0 40px 14px #ffd166,0 0 104px 34px #ffb000cc}}
+.soon > .tile{position:relative;z-index:2;transition:transform var(--dur-3) var(--ease-aero);box-shadow:0 0 0 3px #fff3cf}
+.soon-glow{position:absolute;inset:0;z-index:1;border-radius:var(--radius-xl);pointer-events:none;box-shadow:0 0 40px 14px #ffd166,0 0 104px 34px #ffb000cc;opacity:.55;transition:transform var(--dur-3) var(--ease-aero);animation:soon-pulse 1.6s ease-in-out infinite}
+@keyframes soon-pulse{50%{opacity:1}}
 .soon > .tile::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-40%;width:30%;background:linear-gradient(100deg,#ffffff00,#ffffffb3 50%,#ffffff00);transform:skewX(-18deg) translateX(-120%);animation:soon-shine 2.8s ease-in-out infinite;pointer-events:none}
 @keyframes soon-shine{0%,55%{transform:skewX(-18deg) translateX(-120%)}85%,100%{transform:skewX(-18deg) translateX(560%)}}
-.soon:hover > .tile,.soon:focus > .tile{animation:none}
-@media (prefers-reduced-motion:reduce){.soon > .tile,.soon > .tile::after{animation:none}}
-.soon:hover > .tile,.soon:focus > .tile{transform:translateY(4px) scale(.98)}
+@media (prefers-reduced-motion:reduce){.soon-glow,.soon > .tile::after{animation:none}}
+.soon:hover > .tile,.soon:focus > .tile,.soon:hover > .soon-glow,.soon:focus > .soon-glow{transform:translateY(4px) scale(.98)}
 .soon:focus-visible > .tile{outline:3px solid var(--focus);outline-offset:3px}
 .pop{position:absolute;left:0;right:0;bottom:0;height:136px;z-index:3;display:flex;flex-direction:column;gap:6px;padding:20px 24px;border-radius:var(--radius-xl);opacity:0;pointer-events:none;transform:translate(0,0) rotate(10deg) scale(.6);transform-origin:100% 100%;box-shadow:var(--shadow-float);transition:transform 420ms cubic-bezier(.34,1.5,.64,1),opacity 180ms ease}
 .pop h4{margin:0;font-family:var(--font-display);font-size:24px;line-height:28px;font-weight:700;letter-spacing:-0.02em}
