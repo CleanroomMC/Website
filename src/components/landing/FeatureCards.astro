@@ -1,7 +1,6 @@
 ---
 import Icon from './Icon.astro';
 
-// Teasers revealed by the "Coming soon" card. Ordered as they fan out: the first lands furthest away.
 const upcoming = [
   { cls: 'pop-1 un-aqua', chip: 'Planned', title: 'Strata', text: 'Data packs, layered: mods, resource packs and per-world packs in one pipeline that reloads in game.' },
   { cls: 'pop-2 un-leaf', chip: 'In development', title: 'Shiro', text: 'Staged, multithreaded world generation. Same seed, same world, on every core.' },
@@ -39,6 +38,7 @@ const upcoming = [
         </article>
       ))
     }
+    <span class="soon-glow" aria-hidden="true"></span>
     <article class="tile t-sun">
       <span class="cap"><Icon name="sparkle" size={28} /></span>
       <h3>Coming soon…</h3>
