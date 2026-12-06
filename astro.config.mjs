@@ -50,7 +50,7 @@ export default defineConfig({
 				),
 			],
 
-			components: { PageTitle: './src/components/PageTitle.astro', MarkdownContent: './src/components/MarkdownContent.astro', SocialIcons: './src/components/SocialIcons.astro' },
+			components: { PageTitle: './src/components/PageTitle.astro', MarkdownContent: './src/components/MarkdownContent.astro', SocialIcons: './src/components/SocialIcons.astro', SiteTitle: './src/components/SiteTitle.astro' },
 
 			routeMiddleware: './src/routeData.ts',
 

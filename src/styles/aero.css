@@ -106,7 +106,8 @@ h1, h2, h3, h4, h5, h6,
 	letter-spacing: -0.02em;
 	color: var(--ink);
 }
-.site-title img { height: 2.25rem; width: auto; filter: drop-shadow(0 2px 6px #4fd9dd40); }
+.site-title .site-logo { display: flex; flex-shrink: 0; }
+.site-title .site-logo svg { height: 2.25rem; width: auto; filter: drop-shadow(0 2px 6px #4fd9dd40); }
 
 site-search > button[data-open-modal] {
 	border-radius: var(--radius-pill);
