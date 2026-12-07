@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { articleUrl, formatDate, getArticles, readingMinutes, resolveAuthor } from '../../lib/articles';
+
+const [latest] = await getArticles();
+const authors = latest ? latest.data.authors.map(resolveAuthor) : [];
+---
+
+{
+	latest && (
+		<section class="ls ls-latest" aria-labelledby="latest-h">
+			<a class="ls-latest__card" href={articleUrl(latest)}>
+				{latest.data.cover && <Image class="ls-latest__cover" src={latest.data.cover} alt={latest.data.coverAlt} width={720} />}
+				<div class="ls-latest__body">
+					<span class="ls-latest__tag">Latest article</span>
+					<h2 class="ls-latest__title" id="latest-h">{latest.data.title}</h2>
+					<p class="ls-latest__text">{latest.data.description}</p>
+					<p class="ls-latest__meta">
+						<time datetime={latest.data.date.toISOString()}>{formatDate(latest.data.date)}</time>
+						<span aria-hidden="true">·</span>
+						<span>{readingMinutes(latest.body)} min read</span>
+						{authors.length > 0 && (
+							<>
+								<span aria-hidden="true">·</span>
+								<span>{authors.map((a) => a.name).join(', ')}</span>
+							</>
+						)}
+					</p>
+				</div>
+				<span class="ls-latest__go">Read<Icon name="arrowRight" size={16} /></span>
+			</a>
+			<a class="ls-latest__all" href="/articles/">All articles<Icon name="arrowRight" size={16} /></a>
+		</section>
+	)
+}

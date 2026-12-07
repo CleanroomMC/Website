@@ -15,12 +15,14 @@ export const site = {
     { label: 'GroovyScript', href: '/groovy-script/' },
     { label: 'RenderBook', href: '/renderbook/' },
     { label: 'CurseMaven', href: '/curse-maven/' },
+    { label: 'Articles', href: '/articles/' },
   ],
   footer: [
     {
       title: 'Project',
       links: [
         { label: 'Download', href: 'https://download.cleanroommc.com/' },
+        { label: 'Articles', href: '/articles/' },
         { label: 'Maven', href: 'https://repo.cleanroommc.com' },
         { label: 'GitHub', href: 'https://github.com/CleanroomMC' },
         { label: 'Sponsors', href: '/sponsors/' },

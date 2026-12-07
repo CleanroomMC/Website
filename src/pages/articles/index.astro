@@ -1,0 +1,31 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { Image } from 'astro:assets';
+import ArticleMeta from '../../components/articles/ArticleMeta.astro';
+import { articleSidebar, articleUrl, getArticles } from '../../lib/articles';
+
+const articles = await getArticles();
+---
+
+<StarlightPage frontmatter={{ title: 'Articles', description: 'Articles from the Cleanroom team.', tableOfContents: false }} sidebar={articleSidebar(articles)}>
+	{
+		articles.length ? (
+			<ul class="cr-articles not-content">
+				{articles.map((a) => (
+					<li>
+						<a class="cr-article-card" href={articleUrl(a)}>
+							{a.data.cover && <Image class="cr-article-card__cover" src={a.data.cover} alt={a.data.coverAlt} width={720} />}
+							<div class="cr-article-card__body">
+								<h2>{a.data.title}</h2>
+								<p>{a.data.description}</p>
+								<ArticleMeta article={a} />
+							</div>
+						</a>
+					</li>
+				))}
+			</ul>
+		) : (
+			<p>No articles yet.</p>
+		)
+	}
+</StarlightPage>

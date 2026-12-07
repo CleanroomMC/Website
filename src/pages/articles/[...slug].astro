@@ -1,0 +1,26 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import ArticleMeta from '../../components/articles/ArticleMeta.astro';
+import { articleSidebar, getArticles, type Article } from '../../lib/articles';
+
+export async function getStaticPaths() {
+	const articles = await getArticles();
+	return articles.map((article) => ({ params: { slug: article.id }, props: { article } }));
+}
+
+const { article } = Astro.props as { article: Article };
+const { Content, headings } = await render(article);
+const sidebar = articleSidebar(await getArticles());
+---
+
+<StarlightPage frontmatter={{ title: article.data.title, description: article.data.description }} headings={headings} sidebar={sidebar}>
+	<div class="not-content cr-article-head">
+		<ArticleMeta article={article} />
+		{article.data.draft && <span class="cr-article-draft">Draft</span>}
+	</div>
+	{article.data.cover && <Image class="cr-article-cover" src={article.data.cover} alt={article.data.coverAlt} width={1440} />}
+	<Content />
+	<p class="not-content cr-article-back"><a href="/articles/">← All articles</a></p>
+</StarlightPage>

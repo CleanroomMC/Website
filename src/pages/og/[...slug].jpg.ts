@@ -1,6 +1,7 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 import { eyebrowFor, renderOgImage, type OgCard } from '../../lib/og';
+import { getArticles } from '../../lib/articles';
 
 export const getStaticPaths = (async () => {
 	const docs = await getCollection('docs');
@@ -15,6 +16,23 @@ export const getStaticPaths = (async () => {
 			} satisfies OgCard,
 		},
 	}));
+	pages.push({
+		params: { slug: 'articles' },
+		props: { card: { title: 'Articles', description: 'Articles from the Cleanroom team.', path: '/articles/' } },
+	});
+	for (const article of await getArticles()) {
+		pages.push({
+			params: { slug: `articles/${article.id}` },
+			props: {
+				card: {
+					title: article.data.title,
+					description: article.data.description,
+					eyebrow: 'Articles',
+					path: `/articles/${article.id}/`,
+				},
+			},
+		});
+	}
 	pages.push({
 		params: { slug: 'home' },
 		props: {
