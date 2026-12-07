@@ -83,6 +83,7 @@ export default defineConfig({
 				{ tag: 'meta', attrs: { name: 'theme-color', content: '#266ba2' } },
 				{ tag: 'script', attrs: { src: '/aero-hover.js', defer: true } },
 				{ tag: 'script', attrs: { src: '/aero-details.js', defer: true } },
+				{ tag: 'script', content: "try{if(localStorage.getItem('aero-toc-folded')==='1')document.documentElement.classList.add('toc-folded')}catch(e){}" },
 				{ tag: 'script', attrs: { src: '/aero-toc.js', defer: true } },
 				{ tag: 'script', attrs: { src: '/aero-link-preview.js', defer: true } },
 				{ tag: 'script', attrs: { src: '/aero-external.js', defer: true } },
