@@ -30,9 +30,44 @@
 			for (const el of [pill, bar]) { el.classList.remove('is-instant'); el.classList.add('is-on'); }
 		};
 
-		new MutationObserver(place).observe(list, { attributes: true, attributeFilter: ['aria-current'], subtree: true });
+		const toc = nav.closest('starlight-toc');
+		const links = [...list.querySelectorAll('a')];
+		const last = links[links.length - 1];
+		let locked = null;
+		let unlock;
+		const atBottom = () => {
+			const doc = document.documentElement;
+			return doc.scrollHeight > doc.clientHeight && window.scrollY + window.innerHeight >= doc.scrollHeight - 4;
+		};
+		const wanted = () => locked || (atBottom() ? last : null);
+		const enforce = () => {
+			const link = wanted();
+			if (toc && link && link.getAttribute('aria-current') !== 'true') toc.current = link;
+		};
+
+		nav.addEventListener('click', (e) => {
+			const link = e.target.closest('a');
+			if (!link || !links.includes(link)) return;
+			locked = link;
+			clearTimeout(unlock);
+			unlock = setTimeout(() => { locked = null; }, 1000);
+			enforce();
+		});
+
+		let ticking = false;
+		window.addEventListener('scroll', () => {
+			if (locked) {
+				clearTimeout(unlock);
+				unlock = setTimeout(() => { locked = null; enforce(); }, 150);
+			}
+			if (ticking) return;
+			ticking = true;
+			requestAnimationFrame(() => { ticking = false; enforce(); });
+		}, { passive: true });
+
+		new MutationObserver(() => { enforce(); place(); }).observe(list, { attributes: true, attributeFilter: ['aria-current'], subtree: true });
 		window.addEventListener('resize', place);
-		requestAnimationFrame(place);
+		requestAnimationFrame(() => { enforce(); place(); });
 	};
 
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
