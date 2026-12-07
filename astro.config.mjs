@@ -45,7 +45,7 @@ export default defineConfig({
 					],
 					{
 						exclude: ['/', '/zh', '/sponsors', '/zh/sponsors'],
-						topics: { wiki: ['/zh/wiki/**/*'], groovy: ['/zh/groovy-script/**/*'] },
+						topics: { wiki: ['/wiki/**/*', '/zh/wiki/**/*'], groovy: ['/zh/groovy-script/**/*'] },
 					},
 				),
 			],

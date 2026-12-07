@@ -64,6 +64,14 @@ export const wiki = [
     ]
   },
   {
+    "label": "Modpack Specific Instructions",
+    "translations": {
+      "zh-CN": "整合包专属指南"
+    },
+    "collapsed": true,
+    "items": [{ "autogenerate": { "directory": "wiki/modpack-specific" } }]
+  },
+  {
     "label": "Cleanroom Mod Development",
     "translations": {
       "zh-CN": "Cleanroom 模组开发"
