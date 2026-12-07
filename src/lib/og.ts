@@ -203,6 +203,7 @@ const SECTION: Record<string, [string, string]> = {
 	renderbook: ['RenderBook', 'RenderBook'],
 	'curse-maven': ['CurseMaven', 'CurseMaven'],
 	sponsors: ['Sponsors', '赞助者'],
+	articles: ['Articles', '文章'],
 	'end-user-guide': ['End User Guide', '用户指南'],
 	'cleanroom-mod-development': ['Cleanroom Mod Development', 'Cleanroom 模组开发'],
 	'forge-mod-development': ['Forge Mod Development', 'Forge 模组开发'],

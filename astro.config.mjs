@@ -44,7 +44,7 @@ export default defineConfig({
 						{ label: 'CurseMaven', link: '/curse-maven/', icon: 'puzzle', items: ['curse-maven'] },
 					],
 					{
-						exclude: ['/', '/zh', '/sponsors', '/zh/sponsors'],
+						exclude: ['/', '/zh', '/sponsors', '/zh/sponsors', '/articles', '/articles/**/*'],
 						topics: { wiki: ['/wiki/**/*', '/zh/wiki/**/*'], groovy: ['/zh/groovy-script/**/*'] },
 					},
 				),

@@ -1,0 +1,32 @@
+---
+import { formatDate, readingMinutes, resolveAuthor, type Article } from '../../lib/articles';
+
+interface Props {
+	article: Article;
+	authors?: boolean;
+}
+
+const { article, authors = true } = Astro.props;
+const people = authors ? article.data.authors.map(resolveAuthor) : [];
+---
+
+<div class="cr-article-meta">
+	<time datetime={article.data.date.toISOString()}>{formatDate(article.data.date)}</time>
+	<span aria-hidden="true">·</span>
+	<span>{readingMinutes(article.body)} min read</span>
+	{
+		people.length > 0 && (
+			<ul class="cr-article-meta__people">
+				{people.map((p) => {
+					const inner = (
+						<>
+							{p.avatar && <img src={p.avatar} alt="" width="24" height="24" loading="lazy" decoding="async" />}
+							<span>{p.name}</span>
+						</>
+					);
+					return <li>{p.url ? <a href={p.url}>{inner}</a> : <span>{inner}</span>}</li>;
+				})}
+			</ul>
+		)
+	}
+</div>
