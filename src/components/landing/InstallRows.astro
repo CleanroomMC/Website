@@ -13,12 +13,11 @@ const rows = [
   <h2 class="ls-h" id="install-h">Pick your setup.</h2>
   <p class="ls-sub">Step-by-step guides live in the wiki.</p>
 
-  <ol class="ls-rows">
+  <ul class="ls-rows">
     {
-      rows.map((r, i) => (
+      rows.map((r) => (
         <li>
           <a class="ls-row" href={r.href}>
-            <span class="ls-row__n">{String(i + 1).padStart(2, '0')}</span>
             <span class="ls-row__icon"><Icon name={r.icon} size={22} /></span>
             <span class="ls-row__title">{r.title}</span>
             <span class="ls-row__text">{r.text}</span>
@@ -27,5 +26,5 @@ const rows = [
         </li>
       ))
     }
-  </ol>
+  </ul>
 </section>
