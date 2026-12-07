@@ -11,7 +11,7 @@ export const site = {
   install: 'https://download.cleanroommc.com/',
   docs: '/wiki/end-user-guide/introduction/',
   nav: [
-    { label: 'Wiki', href: '/wiki/' },
+    { label: 'General', href: '/wiki/' },
     { label: 'GroovyScript', href: '/groovy-script/' },
     { label: 'RenderBook', href: '/renderbook/' },
     { label: 'CurseMaven', href: '/curse-maven/' },
@@ -27,7 +27,7 @@ export const site = {
       ],
     },
     {
-      title: 'Wiki',
+      title: 'General',
       links: [
         { label: 'End User Guide', href: '/wiki/end-user-guide/introduction/' },
         { label: 'Mod Development', href: '/wiki/cleanroom-mod-development/porting/' },

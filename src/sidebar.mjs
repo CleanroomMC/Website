@@ -4018,7 +4018,7 @@ export const renderbook = [
 ];
 
 export const sidebar = [
-  { label: 'Wiki', translations: { 'zh-CN': '维基' }, items: wiki },
+  { label: 'General', translations: { 'zh-CN': '通用' }, items: wiki },
   { label: 'GroovyScript', collapsed: true, items: groovyScript },
   { label: 'RenderBook', collapsed: true, items: renderbook },
   { slug: 'curse-maven', label: 'CurseMaven' },

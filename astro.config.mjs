@@ -38,7 +38,7 @@ export default defineConfig({
 			plugins: [
 				starlightSidebarTopics(
 					[
-						{ id: 'wiki', label: { en: 'Wiki', 'zh-CN': '维基' }, link: '/wiki/', icon: 'open-book', items: wiki },
+						{ id: 'wiki', label: { en: 'General', 'zh-CN': '通用' }, link: '/wiki/', icon: 'open-book', items: wiki },
 						{ id: 'groovy', label: 'GroovyScript', link: '/groovy-script/', icon: 'pen', items: groovyScript },
 						{ label: 'RenderBook', link: '/renderbook/', icon: 'desktop', items: renderbook },
 						{ label: 'CurseMaven', link: '/curse-maven/', icon: 'puzzle', items: ['curse-maven'] },
