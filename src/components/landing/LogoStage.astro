@@ -1,5 +1,4 @@
 ---
-// The tilted logo over an aqua/green glow. Hovering swings it to the left (CSS only).
 const sparks = [
   { left: 64, top: 250, scale: 1 },
   { left: 452, top: 210, scale: 0.7 },
@@ -11,8 +10,27 @@ const sparks = [
 
 <div class="as-stage" aria-hidden="true">
   <div class="as-inner">
-    <span class="as-glow as-g3"></span><span class="as-glow as-g1"></span><span class="as-glow as-g2"></span><span class="as-ring"></span><span class="as-ripple"></span><span class="as-ripple as-ripple--late"></span>
+    <span class="as-glow as-g3"></span><span class="as-glow as-g1"></span><span class="as-glow as-g2"></span><span class="as-ring"></span>
+    <svg class="as-ripples" viewBox="0 0 504 116" aria-hidden="true"><ellipse class="as-ripple" cx="254" cy="60" rx="161" ry="33" /><ellipse class="as-ripple as-ripple--late" cx="254" cy="60" rx="161" ry="33" /></svg>
+   
     {sparks.map((s, i) => <span class="as-spark" style={`left: ${s.left}px; top: ${s.top}px; transform: scale(${s.scale}); animation-delay: ${(i * 0.73).toFixed(2)}s;`} />)}
-    <span class="as-hit"><span class="as-swing"><img class="as-logo" src="/brand/cleanroom-aero.svg" alt="" width="380" height="380" /></span></span>
+    <span class="as-mark">
+      <img class="as-logo" src="/brand/cleanroom-aero.svg" alt="" width="380" height="380" />
+      <canvas class="as-mark__intro" width="532" height="532"></canvas>
+    </span>
   </div>
 </div>
+<script is:inline>
+  (function () {
+    var stage = document.currentScript && document.currentScript.previousElementSibling;
+    if (!stage || !('WebGL2RenderingContext' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    stage.classList.add('is-intro');
+  })();
+</script>
+
+<script>
+  import { playLogoIntro } from '../../lib/logo-intro';
+
+  const stage = document.querySelector<HTMLElement>('.as-stage.is-intro');
+  if (stage) playLogoIntro(stage);
+</script>
