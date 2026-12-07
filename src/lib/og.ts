@@ -198,7 +198,7 @@ export async function renderOgImage(c: OgCard): Promise<Buffer> {
 }
 
 const SECTION: Record<string, [string, string]> = {
-	wiki: ['Wiki', '维基'],
+	wiki: ['General', '通用'],
 	'groovy-script': ['GroovyScript', 'GroovyScript'],
 	renderbook: ['RenderBook', 'RenderBook'],
 	'curse-maven': ['CurseMaven', 'CurseMaven'],
