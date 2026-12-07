@@ -1,0 +1,37 @@
+---
+import logoRaw from '../assets/cleanroom-aero.svg?raw';
+
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+
+const logo = logoRaw
+	.replace(/<metadata[\s\S]*?<\/metadata>/g, '')
+	.replace(/<title>[\s\S]*?<\/title>/, '')
+	.replace(/\s(role|aria-label|xmlns:c2pa)="[^"]*"/g, '')
+	.replace(/<svg/, '<svg aria-hidden="true" focusable="false"')
+	.replace(/\bid="([^"]+)"/g, 'id="crl-$1"')
+	.replace(/url\(#([^)]+)\)/g, 'url(#crl-$1)')
+	.replace(/href="#([^"]+)"/g, 'href="#crl-$1"');
+---
+
+<a href={siteTitleHref} class="site-title sl-flex">
+	<span class="site-logo" set:html={logo} />
+	<span translate="no">{siteTitle}</span>
+</a>
+
+<style>
+	@layer starlight.core {
+		.site-title {
+			align-items: center;
+			gap: var(--sl-nav-gap);
+			font-size: var(--sl-text-h4);
+			font-weight: 600;
+			color: var(--sl-color-text-accent);
+			text-decoration: none;
+			white-space: nowrap;
+			min-width: 0;
+		}
+		span:last-child {
+			overflow: hidden;
+		}
+	}
+</style>

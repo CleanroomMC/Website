@@ -775,3 +775,8 @@ a.sl-fluxer:hover,
 .sl-fluxer:hover { filter: brightness(1.08); }
 .sl-fluxer:active { transform: translateY(1px); }
 .sl-fluxer .cr-brand { flex: none; filter: drop-shadow(0 1px 2px #0000004d); }
+
+.cr-pack-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+.cr-pack-head img { width: 4rem; height: 4rem; border-radius: 14px; object-fit: cover; background: var(--sky-200); box-shadow: 0 0 0 1px var(--line), 0 4px 12px -6px #1a518066; }
+.cr-pack-head a { display: inline-flex; align-items: center; padding: 0.4rem 0.95rem; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--aero-gloss), var(--sky-100); color: var(--ink); font-weight: 600; font-size: 0.875rem; text-decoration: none; transition: border-color var(--dur-2) var(--ease-aero); }
+.cr-pack-head a:hover { border-color: var(--brand); }
