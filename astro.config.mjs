@@ -85,6 +85,7 @@ export default defineConfig({
 				{ tag: 'script', attrs: { src: '/aero-details.js', defer: true } },
 				{ tag: 'script', attrs: { src: '/aero-toc.js', defer: true } },
 				{ tag: 'script', attrs: { src: '/aero-link-preview.js', defer: true } },
+				{ tag: 'script', attrs: { src: '/aero-external.js', defer: true } },
 			],
 		}),
 	],
