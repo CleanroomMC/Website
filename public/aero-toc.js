@@ -65,6 +65,46 @@
 			requestAnimationFrame(() => { ticking = false; enforce(); });
 		}, { passive: true });
 
+		const heading = nav.querySelector(':scope > h2');
+		const root = document.documentElement;
+		if (heading) {
+			list.id ||= 'aero-toc-list';
+			const toggle = document.createElement('button');
+			toggle.type = 'button';
+			toggle.className = 'aero-toc-toggle';
+			toggle.setAttribute('aria-controls', list.id);
+			toggle.innerHTML = `<span>${heading.textContent}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
+			heading.replaceChildren(toggle);
+			const sync = () => toggle.setAttribute('aria-expanded', String(!root.classList.contains('toc-folded')));
+			sync();
+			const still = matchMedia('(prefers-reduced-motion: reduce)');
+			let anim;
+			toggle.addEventListener('click', () => {
+				const fold = !root.classList.contains('toc-folded');
+				try { localStorage.setItem('aero-toc-folded', fold ? '1' : '0'); } catch {}
+				anim?.cancel();
+				if (fold) {
+					const h = list.offsetHeight;
+					root.classList.add('toc-folded');
+					sync();
+					if (still.matches) return;
+					list.style.display = 'block';
+					list.style.overflow = 'hidden';
+					anim = list.animate([{ height: `${h}px`, opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+					anim.onfinish = anim.oncancel = () => { list.style.display = ''; list.style.overflow = ''; };
+				} else {
+					root.classList.remove('toc-folded');
+					sync();
+					requestAnimationFrame(place);
+					if (still.matches) return;
+					const h = list.offsetHeight;
+					list.style.overflow = 'hidden';
+					anim = list.animate([{ height: '0px', opacity: 0 }, { height: `${h}px`, opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' });
+					anim.onfinish = anim.oncancel = () => { list.style.overflow = ''; place(); };
+				}
+			});
+		}
+
 		new MutationObserver(() => { enforce(); place(); }).observe(list, { attributes: true, attributeFilter: ['aria-current'], subtree: true });
 		window.addEventListener('resize', place);
 		requestAnimationFrame(() => { enforce(); place(); });
