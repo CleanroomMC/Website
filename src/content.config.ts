@@ -1,12 +1,12 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { docsLoader } from '@astrojs/starlight/loaders';
 import { docsSchema } from '@astrojs/starlight/schema';
+import { zhEnabled } from './data/flags.mjs';
 
 export const collections = {
   docs: defineCollection({
-    loader: docsLoader(),
+    loader: glob({ pattern: ['**/[^_]*.{md,mdx}', ...(zhEnabled ? [] : ['!zh/**'])], base: './src/content/docs' }),
     schema: docsSchema({
       extend: z.object({
         source_code_link: z.string().url().optional(),

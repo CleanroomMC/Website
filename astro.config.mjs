@@ -4,6 +4,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
 import { wiki, groovyScript, renderbook } from './src/sidebar.mjs';
+import { zhEnabled } from './src/data/flags.mjs';
 import { aeroDay, aeroNight } from './src/styles/ec-themes.mjs';
 
 const FONTS =
@@ -21,7 +22,7 @@ export default defineConfig({
 			defaultLocale: 'root',
 			locales: {
 				root: { label: 'English', lang: 'en' },
-				zh: { label: '简体中文', lang: 'zh-CN' },
+				...(zhEnabled && { zh: { label: '简体中文', lang: 'zh-CN' } }),
 			},
 
 			social: [

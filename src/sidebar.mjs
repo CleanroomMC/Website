@@ -60,6 +60,13 @@ export const wiki = [
         "translations": {
           "zh-CN": "JVM 参数"
         }
+      },
+      {
+        "slug": "wiki/end-user-guide/faq",
+        "label": "FAQ",
+        "translations": {
+          "zh-CN": "常见问题"
+        }
       }
     ]
   },
