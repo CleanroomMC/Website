@@ -1,0 +1,342 @@
+---
+title: FAQ
+description: Common questions about Cleanroom Loader.
+---
+
+import BinarySearchFigure from '../../../../components/BinarySearchFigure.astro';
+
+## General
+
+### Is Cleanroom a fork of Forge?
+
+It started as one. Cleanroom still includes Forge and keeps fixing its bugs and performance, but most of the work now happens outside Forge's code, in new APIs and frameworks.
+
+### Will my Forge mods work?
+
+About 99% of them do. A few may need to be removed or swapped first. [Preparing your modpack](/wiki/end-user-guide/preparing-your-modpack/) lists them.
+
+### Can I use OptiFine?
+
+Yes. Celeritas and Nothirium are alternatives, and which one is faster depends on your Setup. See [Render optimization mods](/wiki/end-user-guide/preparing-your-modpack/#render-optimization-mods).
+
+## Installing
+
+### Which Java version do I need?
+
+For the time being, Java 25. It's the latest version Cleanroom is tested on. Get it from [Zulu](https://www.azul.com/downloads/) or [Temurin](https://adoptium.net/temurin/releases?version=25&mode=filter&os=any&arch=any).
+
+If you use Cleanroom Relauncher, start the game with Java 8, then pick Java 25 in the Relauncher window. You can also press relaunch now, as Java 25 is already selected by default.
+
+### Which launcher should I use?
+
+**[Prism Launcher](https://prismlauncher.org/).** Every pack gets its own folder, Java version and settings, logs take one click to copy or upload, and there are no ads. It's free and open source.
+
+| Launcher              | Instances          | Complete logs | Per instance JVM | Ads |
+|-----------------------|--------------------|---------------|------------------|-----|
+| **Prism Launcher**    | Yes                | Yes           | Yes              | No  |
+| **MultiMC**           | Yes                | Yes           | Yes              | No  |
+| **ATLauncher**        | Yes                | Yes           | Yes              | No  |
+| **Modrinth App**      | Yes                | No            | Yes              | Yes |
+| **GDLauncher**        | Yes                | No            | Yes              | Yes |
+| **CurseForge App**    | Yes, custom layout | No            | Yes              | Yes |
+| **Technic Launcher**  | Yes                | Yes           | No               | No  |
+| **Official launcher** | No                 | No            | Yes              | No  |
+
+#### Prism Launcher
+
+- **Pros:** Supports CurseForge, Modrinth, Technic, ATLauncher and FTB packs. You can turn mods off with a checkbox, copy an instance before trying something risky, and see exactly which loader and libraries it uses. It's open source.
+- **Cons:** Cleanroom isn't in its list of mod loaders, so you have to [add it yourself](#how-do-i-get-cleanroom-running-in-prism-launcher). Some CurseForge authors block other launchers, so Prism asks you to download those mods in your browser. You need Prism 11.0.3 or newer, since older versions can't download from CurseForge anymore.
+
+#### MultiMC
+
+- **Pros:** Prism is based on it, so Cleanroom installs the same way. It's lightweight, stable and open source.
+- **Cons:** It can't browse CurseForge, and it gets new features much less often than Prism.
+
+#### ATLauncher
+
+- **Pros:** It has its own packs, plus CurseForge, Modrinth and Technic ones. It's open source.
+- **Cons:** Doesn't support cleanroom natively, and can only run cleanroom using Relauncher. Some CurseForge mods have to be downloaded by hand here too.
+
+#### Modrinth App
+
+- **Pros:** It's easy to use, open source.
+- **Cons:** Doesn't support cleanroom natively, and can only run cleanroom using Relauncher. It only browses Modrinth, while most 1.12.2 packs are on CurseForge.
+
+#### GDLauncher
+
+- **Pros:** It works with CurseForge and Modrinth, and can download the CurseForge mods that Prism makes you get by hand.
+- **Cons:** Doesn't support cleanroom natively, and can only run cleanroom using Relauncher. It has ads and is heavier to run than Prism.
+
+#### CurseForge App
+
+- **Pros:** It's the easiest way to install a CurseForge pack, and every mod downloads automatically.
+- **Cons:** Doesn't support cleanroom natively, can only run cleanroom using Relauncher, and support is limited. It has the most ads of any launcher here, and isn't open source. It also forces an old java version, j8_51, which can be hard to override. By default, it only prepares the pack, then opens the official launcher to run it, so you get that launcher's problems too.
+- **Causes its own problems:** Some packs crash or misbehave on it but work fine in other launchers. If yours does, try the same pack in Prism before you blame a mod or Cleanroom.
+- **Incomplete logs:** Launcher logs may be missing parts when the game crashes.
+
+#### Technic Launcher
+
+- **Pros:** It's the only official place for some packs, like Tekkit SMP. Since version 4.0-1184 it [supports Cleanroom natively](https://github.com/TechnicPack/LauncherV3/pull/676), so packs can run Cleanroom natively.
+- **Cons:** Oriented for Technic launcher packs, cannot fetch mods from Curseforge or Modrinth.
+
+#### Official launcher
+
+- **Pros:** You probably have it already, and Cleanroom's installer can add a profile to it.
+- **Cons:** It's the worst choice for modded:
+  - **No separation.** Every installation uses the same `.minecraft` folder by default, so mods, configs and worlds from different packs get mixed up. You have to give each one its own game directory by hand.
+  - **Incomplete / non-persistent logs.** Its output window is awkward to copy from and can stay blank with modded versions.
+  - **No mod management.** It can't install packs, update mods or turn them off.
+
+On Android, use Zalith Launcher 2. The Relauncher doesn't work there, so follow the [Android guide](/wiki/end-user-guide/installation/install-android/).
+
+### How do I get Cleanroom running in Prism Launcher?
+
+There are three ways. Whichever you pick, [prepare your modpack](/wiki/end-user-guide/preparing-your-modpack/) first.
+
+| Way            | How                                                                                                              | Best for                                                                          |
+|----------------|------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
+| **Relauncher** | Add [Cleanroom Relauncher](https://www.curseforge.com/minecraft/mc-mods/cleanroom-relauncher) to the pack's mods | Most people. You can go back to Forge anytime, and it notifies you about updates. |
+| **Installer**  | Run the installer jar and choose **Profile for MultiMC/PolyMC/Prism**                                            | Running Cleanroom with no relauncher overhead.                                    |
+| **By hand**    | Extract the Cleanroom MMC zip into the root of the instance                                                      | When neither option works for you.                                                |
+
+- **Installer:** Select the launcher's folder to create a new instance, or an existing 1.12.2 instance to replace its Forge with Cleanroom. Always copy / back up your instance.
+- **By hand:** The root is the folder that contains `.minecraft` or `minecraft`. Extract `patches` , `libraries` and `mmc-pack.json` upon it. For a new instance, you can import the zip into Prism instead.
+- **Update using Relauncher:** You'll get a notification to update, or you can go in-game to `mods` then `relauncher`, which will open a GUI. you can then select which Cleanroom version to run on.
+- **Update manually:** In the root folder, delete `patches` , `libraries` and `mmc-pack.json` and extract the updated ones in the archive.
+
+With the installer or the zip, set the instance to Java 25. With the Relauncher, keep the instance on Java 8.
+
+:::note
+Relauncher carries over any JVM argument, including memory allocation. Keep in mind not to keep incompatible arguments meant for java 8.
+:::
+
+The [client guide](/wiki/end-user-guide/installation/install-client/) has the full steps.
+
+### Which launchers to avoid?
+
+:::danger[Don't use TLauncher]
+It has been widely reported as spyware, and [Malwarebytes](https://www.malwarebytes.com/blog/detections/pup-optional-tlauncher) flags it as a potentially unwanted program. Its developers deny it, but you'd be trusting it with your account and your PC, and there are better launchers for free.
+:::
+
+Stay away from:
+
+- **Cracked and/or Closed source launchers in general.** They're a common way to spread malware, and you can't tell a safe one from a bad one.
+- **Fake launcher sites.** In 2026, malware called [WeedHack](https://allaboutcookies.org/fake-minecraft-sites-weedhack-malware) spread through fake Minecraft launchers and mods, and stole passwords and Minecraft accounts. Being high in search results or linked in a YouTube video doesn't make a site safe.
+
+If you need more tailored Launcher recommendations, ask in our Fluxer/Discord!
+
+If you've used a compromised launcher, uninstall it and run a full antivirus scan. Then change your Microsoft password, and any other saved password/logged in account in your browser, from a non-compromised device.
+
+### Does it run on a server?
+
+Yes. Use the installer jar and follow the [server guide](/wiki/end-user-guide/installation/install-server/). Cleanroom Relauncher is client-side only, so it won't work there.
+
+### Does it run on Android or macOS?
+
+Android works through Zalith Launcher 2, see the [Android guide](/wiki/end-user-guide/installation/install-android/). macOS however isn't well-supported and may not work for you.
+
+## Cleanroom Relauncher
+
+### Why does the Relauncher window keep coming back?
+
+It opens once for every new Cleanroom version. To stop that, open the mod list in the game, select Cleanroom Relauncher, click **Config** and turn off update checks. You can also set `"fetchUpdates": false` in `config/relauncher.json`.
+
+To change your settings later, use **Configure Relauncher…** in the same menu. If the game doesn't start, delete `config/relauncher.json` instead, which resets the Relauncher and brings the window back.
+
+### How do I stop Cleanroom from updating, or use an older version?
+
+1. Update Cleanroom Relauncher to **1.4.0 or newer**. Older releases only list recent Cleanroom versions, and can switch you to the latest one when yours drops off that list.
+2. In the Relauncher window, open **Advanced Settings** (or **Configure Relauncher…** in the game) and select the version you want. **Relaunch Now** and **Update Now** always install the latest one.
+3. When an update shows up later, click **Keep Current**.
+
+### I updated the Relauncher, but it still doesn't work
+
+The Relauncher is probably using the version list it saved earlier. Close the game and delete `releases.json` from the `.cleanroom/relauncher` folder in your user folder:
+
+- **Windows:** `%USERPROFILE%\.cleanroom\relauncher`
+- **Linux and macOS:** `~/.cleanroom/relauncher`
+
+If that doesn't help, delete the whole `relauncher` folder. Cleanroom is downloaded again on the next launch. Your worlds, mods and configs aren't stored there.
+
+## Performance
+
+### How much RAM should I give the game?
+
+Set the minimum and maximum to the same value. With the default garbage collector (G1GC), stay under 11–12 GB. For more than that, use ZGC. See [JVM Arguments](/wiki/end-user-guide/args/).
+
+### Why does the game crash or run slowly after I install a new Java?
+
+If your PC has two GPUs, like most gaming laptops, Windows often runs a new Java on the integrated one. That means low FPS, or a crash if the integrated GPU's drivers are missing or outdated.
+
+Tell Windows to use your dedicated GPU:
+
+1. Open **Settings > System > Display > Graphics**.
+2. Add a desktop app and pick `javaw.exe` from the `bin` folder of the Java you use for Cleanroom.
+3. Set its GPU preference to **High performance**.
+4. Do the same for `java.exe` in that folder, in case your launcher uses it.
+5. Restart the game.
+
+:::note
+Windows saves this for one exact file, not for every `javaw.exe`. **Do it again each time you install a new Java version**, even a small update if it goes into a new folder.
+:::
+
+Setting it in the NVIDIA Control Panel may not be enough, because the Windows setting overrides it.
+
+## Crashes and bugs
+
+### My game crashes. What do I do first?
+
+1. Update Cleanroom to the latest version.
+2. Make sure your modlist is checked against the [problematic mods list](/wiki/end-user-guide/preparing-your-modpack/#incompatible--problematic-mods-on-cleanroom-launcher).
+3. If you just installed a new Java, [check which GPU it uses](#why-does-the-game-crash-or-run-slowly-after-i-install-a-new-java).
+4. Open the newest file in `crash-reports` and look for a mod's name near the top.
+5. If nothing points to a mod, do a [binary search](#find-the-broken-mod-with-a-binary-search).
+
+### Is it a Cleanroom bug or a mod bug?
+
+Check whether the same bug happens on plain Forge.
+
+**Use [Cleanroom Relauncher](https://www.curseforge.com/minecraft/mc-mods/cleanroom-relauncher) for this.** It makes the tests much easier.
+
+1. Find the mod with a [binary search](#find-the-broken-mod-with-a-binary-search), and keep only that mod and its libraries. If it's a [clash](#when-several-mods-clash), keep all the mods in it.
+2. Take out mods that only work on Cleanroom, such as Celeritas. If the bug goes away on Cleanroom too, one of them is involved.
+3. Turn the Relauncher off.
+4. Start the game with Java 8 and do the same thing in a new world.
+5. Turn the Relauncher back on when you're done.
+
+| The bug happens                  | Report it to                                                                               |
+|----------------------------------|--------------------------------------------------------------------------------------------|
+| On Forge too                     | The mod's author                                                                           |
+| Only on Cleanroom                | [Cleanroom](#where-do-i-get-help). Say that it works on Forge, and name the mods involved. |
+| On Cleanroom with no mods at all | [Cleanroom](#where-do-i-get-help)                                                          |
+
+If the bug started after a Cleanroom update, [go back to the previous version](#how-do-i-stop-cleanroom-from-updating-or-use-an-older-version) and test again. If it's gone, include both version numbers in your report.
+
+### Where do I get help?
+
+Ask on [Fluxer](https://chat.cleanroommc.com/invite/Drcjodjt) or [Discord](https://discord.gg/mAQh8xqvk), or open an issue on [GitHub](https://github.com/CleanroomMC/Cleanroom/issues). Include:
+
+- your Cleanroom and Java versions
+- whether it [also happens on Forge](#is-it-a-cleanroom-bug-or-a-mod-bug)
+- the crash report from `crash-reports`, if there is one
+- `logs/latest.log`, uploaded to a site like [mclo.gs](https://mclo.gs/)
+- steps to reproduce the error
+
+## Find the broken mod with a binary search
+
+When a crash report isn't helpful to find the cause, you can still find it by turning mods off and seeing when the bug goes away. A binary search does that in as few launches as possible.
+
+### How it works
+
+Turn off half of your mods and start the game. There are only two outcomes:
+
+- **The bug is still there:** The suspect mod is present in the active mods.
+- **The bug is gone:** The suspect mod is present in the inactive mods.
+
+Either way, one launch clears half of your mods. Split the other half and do it again until one mod is left.
+
+:::note[Special case]
+This assumes a single mod is at fault. Sometimes two, three or more mods only break when they're loaded together. If your results stop making sense, see [When several mods clash](#when-several-mods-clash).
+:::
+
+<BinarySearchFigure step="overview" />
+
+
+### Before you start
+
+1. **Copy your instance** and work in the copy. Your configs and worlds stay safe.
+2. **Test in a new world.** If you open an existing world with mods missing, their blocks and items are deleted from it.
+3. **Find a reliable way to trigger the bug**, and do exactly that after every launch.
+4. **Create two folders next to `mods`**: `mods-parked` and `mods-cleared`. Don't put them inside `mods`.
+
+In this case, we'll assume we have 8 active mods, and one mod causes a reproducible bug.
+<BinarySearchFigure step="start" />
+
+:::tip
+In Prism Launcher you can skip the folders. Select mods in the instance's **Mods** tab and use **Disable** and **Enable**.
+:::
+
+### Choose which mods to park
+
+The halves don't have to be exact, and going down the list alphabetically works. A few choices save you time:
+
+- **Start with what changed:** If the bug appeared after an update, sort `mods` by date and park the newest files first. If the bug goes away, you've skipped most of the search.
+- **Follow the symptom:** For a graphics bug, park shader, rendering and performance mods first. For a crash while exploring, park world generation, dimension and mob mods.
+- **Keep mods and their dependencies together.** Park a big mod and all of its addons in the same half, for example Thaumcraft with every Thaumcraft addon.
+
+Leave these in `mods`:
+
+- **Libraries**, as long as a loaded mod needs them. Once nothing does, park them too: a library can also be the cause.
+- **Fugue and Scalar Legacy**, if you're on a Cleanroom version older than 0.8. From 0.8 on, they're part of Cleanroom and you don't need them.
+- **Cleanroom Relauncher**, if you use it. Without it, the game starts on Forge and your test tells you nothing.
+
+### Watch the dependencies
+
+A dependency is a mod that another mod needs in order to load. If it's missing, the game crashes.
+
+<BinarySearchFigure step="dependencies" />
+
+To find out what a mod needs:
+
+- **Check its CurseForge page:** The **Relations** tab lists its dependencies. You only need the required ones, not the optional ones.
+- **Read the name:** Mods with Lib, Core or API in their name are usually libraries.
+- **Read the crash message:** Cleanroom/forge shows a screen with the missing mods. A crash with `NoClassDefFoundError` or `ClassNotFoundException` often mentions the required dependency in the package name.
+
+### 1. Park half of your mods
+
+Move the half you chose from `mods` to `mods-parked`. Launch the game and try to trigger the bug.
+
+<BinarySearchFigure step="launch-1" />
+
+### 2. Analyze the outcome
+
+- **The bug is gone:** the cause is parked. Move the mods you just tested to `mods-cleared`, then move half of `mods-parked` back to `mods`.
+- **The bug is still there:** the cause is loaded. Move everything in `mods-parked` to `mods-cleared`, then park half of what's in `mods`.
+
+Launch again.
+
+<BinarySearchFigure step="launch-2" />
+
+### 3. Repeat until one mod is left
+
+Each launch halves the list. When only two suspects are left, one more launch gives you the answer.
+
+<BinarySearchFigure step="launch-3" />
+
+### 4. Confirm it
+
+Put every mod back except the one you found. If the bug is gone, that's the cause.
+
+<BinarySearchFigure step="confirm" />
+
+If the mod causing the issue is still maintained, [report it](#where-do-i-get-help). Otherwise, update the mod, or look for a replacement in [Preparing your modpack](/wiki/end-user-guide/preparing-your-modpack/).
+
+### When several mods clash
+
+Some bugs aren't caused by one mod, but by a combination. Each mod works fine without the others, and the bug only happens when all of them are loaded. It can be two mods, three, or more. For the sake of the explanation, we'll assume we need 3 mods to reproduce a bug, also called a Three Way Incompat tm.
+
+<BinarySearchFigure step="clash" />
+
+You're probably looking at a clash if:
+
+- the bug is gone **whichever half you load**
+- the mod you found **works fine with only its libraries loaded**
+
+Splitting in half doesn't work here, because it separates the mods that need to be together. Remove mods from the full pack instead:
+
+1. **Put every mod back** and check that the bug happens.
+2. **Park a group of mods**, about a quarter of the pack, and launch.
+   - **The bug is still there:** none of them are needed for it. Leave them parked for good.
+   - **The bug is gone:** at least one of them is part of the clash. Put the group back and try a smaller part of it.
+3. **Repeat with the mods that are left**, down to one mod at a time.
+4. **Stop when parking any one of them makes the bug go away.** The mods that are left are the clash, along with the libraries they need.
+
+This takes more launches than a normal search, but it works no matter how many mods are involved.
+
+When you report it, **name every mod in the clash**.
+
+### Things to keep in mind
+
+- **The bug is gone with either half:** Several mods are clashing. See [the section above](#when-several-mods-clash).
+- **You're down to a mod and its addons:** Park the addons first and the main mod last. The last one you parked before the bug went away is the cause.
+- **The bug comes and goes:** It could be a race condition, make sure to report the symptoms.

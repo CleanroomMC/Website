@@ -1,0 +1,160 @@
+---
+interface Props {
+	step: 'start' | 'launch-1' | 'launch-2' | 'launch-3' | 'confirm' | 'overview' | 'dependencies' | 'clash';
+}
+type State = 'suspect' | 'cleared' | 'culprit';
+interface Folder { name: string; note: string; mods: string; state: State }
+interface Scene { folders: Folder[]; result: 'crash' | 'ok'; verdict: string; caption: string }
+
+interface Comparison { mods: string[]; caption: string; options: { title: string; parked: number[]; result: Scene['result']; verdict: string }[] }
+
+const { step } = Astro.props;
+
+const scenes: Record<Exclude<Props['step'], 'overview' | 'dependencies' | 'clash'>, Scene> = {
+	start: {
+		folders: [{ name: 'mods', note: 'loaded', mods: 'ABCDEFGH', state: 'suspect' }],
+		result: 'crash',
+		verdict: 'The bug happens. Any of the 8 could be the cause.',
+		caption: '',
+	},
+	'launch-1': {
+		folders: [
+			{ name: 'mods', note: 'loaded', mods: 'ABCD', state: 'suspect' },
+			{ name: 'mods-parked', note: 'not loaded', mods: 'EFGH', state: 'suspect' },
+		],
+		result: 'ok',
+		verdict: 'The bug is gone, so the cause is in mods-parked.',
+		caption: 'Launch 1: half of the mods are parked.',
+	},
+	'launch-2': {
+		folders: [
+			{ name: 'mods', note: 'loaded', mods: 'EF', state: 'suspect' },
+			{ name: 'mods-parked', note: 'not loaded', mods: 'GH', state: 'suspect' },
+			{ name: 'mods-cleared', note: 'ruled out', mods: 'ABCD', state: 'cleared' },
+		],
+		result: 'crash',
+		verdict: 'The bug is back, so the cause is in mods.',
+		caption: 'Launch 2: A to D are cleared, and E to H are split again.',
+	},
+	'launch-3': {
+		folders: [
+			{ name: 'mods', note: 'loaded', mods: 'E', state: 'suspect' },
+			{ name: 'mods-parked', note: 'not loaded', mods: 'F', state: 'suspect' },
+			{ name: 'mods-cleared', note: 'ruled out', mods: 'ABCDGH', state: 'cleared' },
+		],
+		result: 'ok',
+		verdict: 'The bug is gone, and only one mod is parked: F.',
+		caption: 'Launch 3: two suspects are left, so this launch decides it.',
+	},
+	confirm: {
+		folders: [
+			{ name: 'mods', note: 'loaded', mods: 'ABCDEGH', state: 'cleared' },
+			{ name: 'mods-parked', note: 'not loaded', mods: 'F', state: 'culprit' },
+		],
+		result: 'ok',
+		verdict: 'Everything works without F. That confirms it.',
+		caption: 'Last launch: every mod is back except F.',
+	},
+};
+
+const rows = [
+	{ label: 'Start', suspects: 'ABCDEFGH', left: '8 suspects' },
+	{ label: 'Launch 1', suspects: 'EFGH', left: '4 left' },
+	{ label: 'Launch 2', suspects: 'EF', left: '2 left' },
+	{ label: 'Launch 3', suspects: 'F', left: 'Found it' },
+];
+const dependencies = {
+	mods: ['Thermal Expansion', 'Thermal Foundation', 'CoFH Core'],
+	caption: 'Each mod needs the ones below it.',
+	options: [
+		{ title: 'Park the mod', parked: [0], result: 'ok', verdict: 'Works, nothing else needs it.' },
+		{ title: 'Park the library', parked: [2], result: 'crash', verdict: 'Won’t start. The other two mods need it.' },
+		{ title: 'Park all three', parked: [0, 1, 2], result: 'ok', verdict: 'Works.' },
+	],
+} satisfies Comparison;
+const clash = {
+	mods: ['mod-b.jar', 'mod-e.jar', 'mod-g.jar'],
+	caption: 'A three-way clash: take any one of them out and the bug is gone.',
+	options: [
+		{ title: 'Without G', parked: [2], result: 'ok', verdict: 'No bug.' },
+		{ title: 'Without B', parked: [0], result: 'ok', verdict: 'No bug.' },
+		{ title: 'All three', parked: [], result: 'crash', verdict: 'The bug happens.' },
+	],
+} satisfies Comparison;
+const comparison: Comparison | null = step === 'dependencies' ? dependencies : step === 'clash' ? clash : null;
+const scene = step === 'overview' || step === 'dependencies' || step === 'clash' ? null : scenes[step];
+const icons = {
+	folder: 'M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+	crash: 'M7 7l10 10M17 7 7 17',
+	ok: 'm5 12.5 4.5 4.5L19 7.5',
+};
+---
+
+<figure class="cr-bs not-content">
+	{
+		scene ? (
+			<>
+				<div class="cr-bs__folders">
+					{scene.folders.map((f) => (
+						<div class="cr-bs__folder">
+							<div class="cr-bs__bar">
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons.folder} /></svg>
+								<b>{f.name}</b>
+								<span>{f.note}</span>
+							</div>
+							<ul>
+								{[...f.mods].map((m) =>
+                  <li class={`cr-bs__mod is-${f.state}`}>mod-{m.toLowerCase()}.jar</li>)}
+							</ul>
+						</div>
+					))}
+				</div>
+				<p class={`cr-bs__verdict is-${scene.result}`}>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[scene.result]} /></svg>
+					{scene.verdict}
+				</p>
+				<figcaption>{scene.caption}</figcaption>
+			</>
+		) : comparison ? (
+			<>
+				<div class="cr-bs__folders">
+					{comparison.options.map((o) => (
+						<div class="cr-bs__option">
+							<div class="cr-bs__folder">
+								<div class="cr-bs__bar"><b>{o.title}</b></div>
+								<ul class:list={['cr-bs__chain', step === 'dependencies' && 'has-arrows']}>
+									{comparison.mods.map((m, i) => (
+										<li class={`cr-bs__mod is-${o.parked.includes(i) ? 'parked' : 'suspect'}`}>
+											{m}<small>{o.parked.includes(i) ? 'parked' : 'loaded'}</small>
+										</li>
+									))}
+								</ul>
+							</div>
+							<p class={`cr-bs__verdict is-${o.result}`}>
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[o.result]} /></svg>
+								{o.verdict}
+							</p>
+						</div>
+					))}
+				</div>
+				<figcaption>{comparison.caption}</figcaption>
+			</>
+		) : (
+			<>
+				<div class="cr-bs__rows">
+					{rows.map((r) => (
+						<div class="cr-bs__row" role="img" aria-label={`${r.label}: ${r.left} (${[...r.suspects].join(', ')})`}>
+							<b>{r.label}</b>
+							<div class="cr-bs__cells">
+								{[...'ABCDEFGH'].map((m) => (
+									<span class={`is-${!r.suspects.includes(m) ? 'cleared' : r.suspects.length === 1 ? 'culprit' : 'suspect'}`}>{m}</span>
+								))}
+							</div>
+							<span>{r.left}</span>
+						</div>
+					))}
+				</div>
+			</>
+		)
+	}
+</figure>
