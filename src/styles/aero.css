@@ -275,6 +275,9 @@ mobile-starlight-toc nav { background: var(--sl-color-bg-nav); backdrop-filter: 
 .sl-anchor-link:hover { color: var(--brand); }
 
 .sl-markdown-content table:not(:where(.not-content *)) {
+	width: fit-content;
+	max-width: 100%;
+	margin-inline: auto;
 	border-collapse: separate;
 	border-spacing: 0;
 	border: 1px solid var(--line);
@@ -812,3 +815,37 @@ html { scroll-behavior: smooth; }
 .cr-article-back { margin-top: 3rem; }
 .cr-article-back a { color: var(--brand); font-weight: 700; text-decoration: none; }
 @media (max-width: 50rem) { .cr-article-card:has(.cr-article-card__cover) { grid-template-columns: minmax(0, 1fr); } }
+
+.cr-bs { margin: 1.5rem 0 2rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--aero-gloss), var(--sky-200); box-shadow: var(--shadow-aero); font-size: 0.875rem; line-height: 1.4; color: var(--ink); }
+.cr-bs ul { margin: 0; padding: 0.6rem; list-style: none; display: grid; gap: 0.35rem; }
+.cr-bs p { margin: 0; }
+.cr-bs svg { flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cr-bs figcaption { margin-top: 0.75rem; color: var(--ink-muted); font-size: 0.8125rem; text-align: center; }
+.cr-bs__folders { display: grid; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); align-items: start; gap: 0.875rem; }
+.cr-bs__folder { overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--sky-000); }
+.cr-bs__bar { display: flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--line); background: var(--aero-gloss), var(--sky-100); }
+.cr-bs__bar svg { width: 1.1rem; height: 1.1rem; color: var(--brand); }
+.cr-bs__bar span { margin-inline-start: auto; color: var(--ink-muted); font-size: 0.75rem; white-space: nowrap; }
+.cr-bs__mod { padding: 0.25rem 0.6rem; border: 1px solid transparent; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.8125rem; }
+.cr-bs__folder:only-child ul { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
+.cr-bs .is-suspect { border-color: color-mix(in srgb, var(--brand) 40%, transparent); background: var(--brand-tint); color: var(--brand-strong); }
+.cr-bs .is-cleared { border-color: var(--line); background: transparent; color: var(--ink-muted); }
+.cr-bs .is-culprit { border-color: var(--danger); background: var(--danger-tint); color: var(--danger); font-weight: 700; }
+.cr-bs__verdict { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.875rem !important; padding: 0.6rem 0.9rem; border-radius: var(--radius-md); font-weight: 600; }
+.cr-bs__verdict svg { width: 1.2rem; height: 1.2rem; stroke-width: 2.5; }
+.cr-bs__verdict.is-crash { background: var(--danger-tint); color: var(--danger); }
+.cr-bs__verdict.is-ok { background: var(--leaf-tint); color: var(--leaf); }
+.cr-bs__option { display: grid; grid-template-rows: auto 1fr; height: 100%; }
+.cr-bs__option .cr-bs__verdict { align-items: flex-start; }
+.cr-bs .has-arrows { gap: 1.1rem; }
+.cr-bs__chain .cr-bs__mod { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-family: var(--font-sans); }
+.has-arrows .cr-bs__mod + .cr-bs__mod::before { content: '↓'; position: absolute; inset: -1.15rem 0 auto; text-align: center; line-height: 1.15rem; color: var(--ink-muted); font-weight: 400; }
+.cr-bs__chain small { font-size: 0.75rem; white-space: nowrap; }
+.cr-bs .is-parked { border: 1px dashed var(--line-strong); color: var(--ink-muted); }
+.cr-bs__rows { display: grid; gap: 0.6rem; }
+.cr-bs__row { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 5.25rem; align-items: center; gap: 0.75rem; }
+.cr-bs__row > span { color: var(--ink-muted); }
+.cr-bs__cells { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.35rem; }
+.cr-bs__cells span { display: grid; place-items: center; min-height: 2.25rem; border: 1px solid transparent; border-radius: var(--radius-sm); font-family: var(--font-mono); font-weight: 700; }
+.cr-bs__cells .is-cleared { opacity: 0.55; }
+@media (max-width: 36rem) { .cr-bs { padding: 0.875rem; } .cr-bs__row { grid-template-columns: 1fr auto; } .cr-bs__cells { grid-column: 1 / -1; grid-row: 2; } }
