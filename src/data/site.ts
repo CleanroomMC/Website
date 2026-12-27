@@ -1,4 +1,6 @@
 // Links used by the landing page.
+import { zhEnabled } from './flags.mjs';
+
 export const site = {
   name: 'Cleanroom',
   github: 'https://github.com/CleanroomMC',
@@ -34,7 +36,7 @@ export const site = {
         { label: 'End User Guide', href: '/wiki/end-user-guide/introduction/' },
         { label: 'Mod Development', href: '/wiki/cleanroom-mod-development/porting/' },
         { label: 'ModularUI', href: '/wiki/modularui/introduction/' },
-        { label: '简体中文', href: '/zh/' },
+        ...(zhEnabled ? [{ label: '简体中文', href: '/zh/' }] : []),
       ],
     },
     {

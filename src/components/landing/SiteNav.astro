@@ -2,6 +2,7 @@
 import Icon from './Icon.astro';
 import BrandLogo from './BrandLogo.astro';
 import { site } from '../../data/site';
+import { zhEnabled } from '../../data/flags.mjs';
 
 const languages = [
   { label: 'English', lang: 'en', href: '/' },
@@ -28,20 +29,22 @@ const languages = [
         <Icon name="github" />
       </a>
       <span class="as-nav__sep" aria-hidden="true"></span>
-      <details class="as-lang">
-        <summary class="cr-btn cr-btn--icon cr-btn--ghost" aria-label="Language: English" title="Language">
-          <Icon name="translate" />
-        </summary>
-        <ul class="as-lang__menu" aria-label="Language">
-          {languages.map((l) => (
-            <li>
-              <a href={l.href} lang={l.lang} hreflang={l.lang} aria-current={l.lang === 'en' ? 'true' : undefined}>
-                {l.label}{l.lang === 'en' && <Icon name="check" size={16} />}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </details>
+      {zhEnabled && (
+        <details class="as-lang">
+          <summary class="cr-btn cr-btn--icon cr-btn--ghost" aria-label="Language: English" title="Language">
+            <Icon name="translate" />
+          </summary>
+          <ul class="as-lang__menu" aria-label="Language">
+            {languages.map((l) => (
+              <li>
+                <a href={l.href} lang={l.lang} hreflang={l.lang} aria-current={l.lang === 'en' ? 'true' : undefined}>
+                  {l.label}{l.lang === 'en' && <Icon name="check" size={16} />}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       <button class="cr-btn cr-btn--icon cr-btn--ghost as-theme" type="button" data-theme-toggle aria-label="Theme: Auto">
         <span class="as-theme__icon" data-for="auto"><Icon name="contrast" /></span>
         <span class="as-theme__icon" data-for="light"><Icon name="sun" /></span>
@@ -59,7 +62,7 @@ const languages = [
     <a class="as-drawer__fluxer" href={site.fluxer}><BrandLogo name="fluxer" size={20} />Join us on Fluxer</a>
     <a href={site.discord}><BrandLogo name="discord" size={20} />Discord</a>
     <a href={site.github}><Icon name="github" />GitHub</a>
-    <a href="/zh/" lang="zh-CN" hreflang="zh-CN"><Icon name="translate" />简体中文</a>
+    {zhEnabled && <a href="/zh/" lang="zh-CN" hreflang="zh-CN"><Icon name="translate" />简体中文</a>}
     <a href={site.install}><Icon name="download" />Install now</a>
   </div>
 </nav>
