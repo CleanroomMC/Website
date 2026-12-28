@@ -1,9 +1,26 @@
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
+import type { CollectionEntry } from 'astro:content';
+import { seoDescription, seoTitle } from './lib/seo';
+
 const OG_WIDTH = 1200;
 const OG_HEIGHT = 630;
 
-export const onRequest = defineRouteMiddleware((context) => {
-	const { entry, head } = context.locals.starlightRoute;
+export const onRequest = defineRouteMiddleware(async (context) => {
+	const { entry, head, siteTitle } = context.locals.starlightRoute;
+	const has = (key: string, value: string) => head.some((h) => h.attrs?.[key] === value);
+
+	if (entry.filePath && entry.id !== '404') {
+		const doc = entry as CollectionEntry<'docs'>;
+		const title = await seoTitle(doc);
+		const description = await seoDescription(doc);
+		for (const h of head) {
+			if (h.tag === 'title') h.content = `${title} | ${siteTitle}`;
+			if (h.attrs?.property === 'og:title') h.attrs.content = title;
+			if (description && (h.attrs?.name === 'description' || h.attrs?.property === 'og:description')) h.attrs.content = description;
+		}
+	}
+
+	if (has('property', 'og:image')) return;
 	const image = new URL(`/og/${entry.id}.jpg`, context.site ?? context.url).href;
 	const alt = `${entry.data.title} | CleanroomMC`;
 	head.push(
