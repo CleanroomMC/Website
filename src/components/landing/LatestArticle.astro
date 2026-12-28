@@ -11,7 +11,7 @@ const authors = latest ? latest.data.authors.map(resolveAuthor) : [];
 	latest && (
 		<section class="ls ls-latest" aria-labelledby="latest-h">
 			<a class="ls-latest__card" href={articleUrl(latest)}>
-				{latest.data.cover && <Image class="ls-latest__cover" src={latest.data.cover} alt={latest.data.coverAlt} width={720} />}
+				{latest.data.cover && <Image class="ls-latest__cover" src={latest.data.cover} alt={latest.data.coverAlt} widths={[320, 560, 720]} sizes="(max-width: 720px) calc(100vw - 5rem), 280px" />}
 				<div class="ls-latest__body">
 					<span class="ls-latest__tag">Latest article</span>
 					<h2 class="ls-latest__title" id="latest-h">{latest.data.title}</h2>
