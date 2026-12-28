@@ -5,11 +5,10 @@ This is where the entire site is stored, and to keep the repository tidy, please
 ## How to Contribute
 
 1. Clone the GitHub.
-2. Install [`pnpm`](https://pnpm.io/).
-3. Run `pnpm i` on the project to download the required development dependencies to `node_modules`.
-4. Run `pnpm dev` to launch the localhost server.
-5. Run `pnpm build` to confirm that all links are valid.
-6. Thank you for contributing!
+2. Run `npm i` on the project to download the required development dependencies to `node_modules`.
+3. Run `npm dev` to launch the localhost server.
+4. Run `npm build` to confirm that all links are valid.
+5. Thank you for contributing!
 
 
 
