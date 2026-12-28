@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import ArticleMeta from './ArticleMeta.astro';
+import ArticleStatus from './ArticleStatus.astro';
+import ArticleTags from './ArticleTags.astro';
+import { articleUrl, type Article } from '../../lib/articles';
+
+interface Props {
+	articles: Article[];
+}
+
+const { articles } = Astro.props;
+---
+
+<ul class="cr-articles not-content">
+	{
+		articles.map((a, i) => (
+			<li class="cr-article-card">
+				{a.data.cover && (
+					<Image
+						class="cr-article-card__cover"
+						src={a.data.cover}
+						alt={a.data.coverAlt}
+						widths={[320, 480, 720]}
+						sizes="(max-width: 50rem) calc(100vw - 6rem), 220px"
+						loading={i === 0 ? 'eager' : 'lazy'}
+					/>
+				)}
+				<div class="cr-article-card__body">
+					<h2><a href={articleUrl(a)}>{a.data.title}</a></h2>
+					<p>{a.data.description}</p>
+					<ArticleMeta article={a} />
+					<ArticleTags tags={a.data.tags} />
+					<ArticleStatus article={a} />
+				</div>
+			</li>
+		))
+	}
+</ul>
