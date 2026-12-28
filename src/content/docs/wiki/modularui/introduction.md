@@ -1,5 +1,7 @@
 ---
 title: ModularUI
+seoTitle: "ModularUI: GUI Library for Minecraft Mods"
+description: "ModularUI is a library that makes GUIs for Minecraft mods easier to build. See why it exists and what it can do."
 ---
 
 ## What is ModularUI?

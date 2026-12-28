@@ -1,5 +1,6 @@
 ---
 title: Typical Shader Setup
+description: "A typical terrain shader setup for Minecraft 1.12.2, including the model view matrix and camera position offset."
 ---
 
 Here's a typical terrain rendering shader setup for Minecraft.

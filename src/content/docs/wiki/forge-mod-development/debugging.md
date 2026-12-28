@@ -1,5 +1,6 @@
 ---
 title: Debugging
+description: "How to debug a Minecraft 1.12.2 mod and change code while the game is running, with ForgeGradle 2.3 or RetroFuturaGradle."
 ---
 
 :::note

@@ -1,5 +1,6 @@
 ---
 title: Getting Started
+description: "How to add ModularUI to your Minecraft mod with Gradle and the CleanroomMC Maven."
 ---
 
 ## Adding ModularUI to your mod

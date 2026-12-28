@@ -1,5 +1,7 @@
 ---
 title: Server
+seoTitle: "Set Up a Cleanroom Loader Server"
+description: "How to set up a Minecraft 1.12.2 server with Cleanroom Loader: run the installer, prepare your mods and set JVM arguments."
 ---
 
 ## How to Install Cleanroom Loader on a Server

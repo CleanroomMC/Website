@@ -1,5 +1,6 @@
 ---
 title: Alpha Test
+description: "How alpha testing discards pixels in the fixed-function pipeline, and what each alphaFunc constant does in Minecraft 1.12.2."
 ---
 
 In the fixed-function pipeline, we use alpha testing to discard pixels.

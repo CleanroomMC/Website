@@ -1,5 +1,7 @@
 ---
 title: Game Object
+seoTitle: "Sounds and Game Objects - Forge 1.12.2 Modding"
+description: "How to work with game objects in Forge 1.12.2, such as playing sounds correctly on the client and the server."
 ---
 
 ## Sound

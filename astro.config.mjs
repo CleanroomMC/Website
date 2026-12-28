@@ -1,5 +1,3 @@
-// Reference astro.config.mjs for the migrated CleanroomMC content.
-// If your template already has a config, copy over the bits marked "CleanroomMC".
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
@@ -41,7 +39,6 @@ export default defineConfig({
 			editLink: { baseUrl: 'https://github.com/CleanroomMC/Website/edit/main/' },
 			lastUpdated: true,
 
-			// CleanroomMC
 			plugins: [
 				starlightSidebarTopics(
 					[

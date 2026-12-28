@@ -1,5 +1,7 @@
 ---
 title: Order
+seoTitle: "OpenGL Command Order - RenderBook"
+description: "Why running OpenGL commands in order does not guarantee correct results, and what order really means for memory writes."
 ---
 
 What "Order" Actually Means

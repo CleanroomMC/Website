@@ -1,5 +1,7 @@
 ---
 title: Concerns
+seoTitle: "OpenGL State Performance Concerns - RenderBook"
+description: "Why reading OpenGL states with glGetInteger is slow, and what to watch out for when managing GL states in a mod."
 ---
 
 Fetching GL states is essentially implicitly stalling the pipeline.

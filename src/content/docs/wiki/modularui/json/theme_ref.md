@@ -1,5 +1,7 @@
 ---
 title: Widget Themes
+seoTitle: "Widget Theme Reference - ModularUI"
+description: "Every ModularUI widget theme with its ID and the properties you can set, starting with the fallback theme."
 sidebar:
   label: Widget Theme Reference
 ---

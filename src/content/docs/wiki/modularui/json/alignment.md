@@ -1,5 +1,7 @@
 ---
 title: Alignment
+seoTitle: "JSON Alignment - ModularUI"
+description: "How to set alignment in ModularUI JSON files, by name or with x and y values."
 ---
 
 Alignment is an object with an x and y component. Where 0.0 means start and 1.0 means end.

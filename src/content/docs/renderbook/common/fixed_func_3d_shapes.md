@@ -1,5 +1,7 @@
 ---
 title: "E.g.1: fixed-function 3D shapes"
+seoTitle: "Fixed-Function 3D Shapes - RenderBook"
+description: "Example code for drawing 3D shapes, like a wired cube, in the world with the fixed-function pipeline in Minecraft 1.12.2."
 sidebar:
   label: Fixed-function 3D shapes
 ---

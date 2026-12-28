@@ -1,5 +1,6 @@
 ---
 title: WAR Hazard From GPU's POV
+description: "Why updating a buffer between draw calls can cause a write-after-read hazard, seen from the point of view of the GPU."
 sidebar:
   label: WAR & RAW Hazard
 ---

@@ -1,5 +1,6 @@
 ---
 title: Sizing and positioning
+description: "How to size and position widgets in ModularUI, in pixels or relative to their parent."
 ---
 
 Each widget has several builder setter methods for position and size. They all come from the `IPositioned` interface.

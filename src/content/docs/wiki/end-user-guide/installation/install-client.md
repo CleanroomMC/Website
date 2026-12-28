@@ -1,5 +1,7 @@
 ---
 title: Client
+seoTitle: "Install Cleanroom Loader on Minecraft 1.12.2"
+description: "How to install Cleanroom Loader for Minecraft 1.12.2 with Prism Launcher, MultiMC, the official launcher or Cleanroom Relauncher."
 ---
 
 ## How to Install Cleanroom Loader on the Client

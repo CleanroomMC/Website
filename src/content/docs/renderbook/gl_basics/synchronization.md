@@ -1,5 +1,7 @@
 ---
 title: Synchronization
+seoTitle: "OpenGL Synchronization - RenderBook"
+description: "How to synchronize OpenGL commands with glMemoryBarrier and other tools, so later GPU commands see earlier writes."
 ---
 
 ## 1. `glMemoryBarrier`

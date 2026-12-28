@@ -1,5 +1,7 @@
 ---
 title: Behavior
+seoTitle: "Block Behavior - Forge 1.12.2 Modding"
+description: "How blocks interact with their neighbors in Minecraft 1.12.2, including neighbor updates and block update flags."
 ---
 
 ## Neighbors

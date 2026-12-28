@@ -1,5 +1,6 @@
 ---
 title: Framework
+description: "The core classes behind a ModularUI GUI, such as ModularScreen, and what each one does."
 ---
 
 This page is about some core classes of a Modular GUI.

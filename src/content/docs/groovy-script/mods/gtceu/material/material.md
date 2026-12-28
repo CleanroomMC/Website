@@ -1,5 +1,6 @@
 ---
 title: Materials
+seoTitle: "GTCEu Material Basics - GroovyScript"
 sidebar:
   label: Basics
 ---

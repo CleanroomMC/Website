@@ -1,5 +1,7 @@
 ---
 title: Overview
+seoTitle: "Port a Forge 1.12.2 Mod to Cleanroom"
+description: "How to port a Forge 1.12.2 mod to Cleanroom Loader: set up the template, fix common Java issues, and update Scala or Kotlin mods."
 sidebar:
   label: Porting Your Mod to Cleanroom
 ---

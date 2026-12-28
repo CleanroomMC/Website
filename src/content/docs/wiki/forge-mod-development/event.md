@@ -1,5 +1,7 @@
 ---
 title: Event
+seoTitle: "Events - Forge 1.12.2 Modding"
+description: "How events work in Forge 1.12.2: the difference between FMLEvent and Event, when they fire, and how to register listeners."
 ---
 
 ## Overview

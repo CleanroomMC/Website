@@ -1,5 +1,6 @@
 ---
 title: FontRenderer and basic GL calls
+description: "Example code for drawing text with FontRenderer and basic GL calls on the Minecraft 1.12.2 HUD."
 ---
 
 ## EG1

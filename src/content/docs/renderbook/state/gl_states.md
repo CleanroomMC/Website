@@ -1,5 +1,6 @@
 ---
 title: GL states
+description: "How to enable, set and restore OpenGL states safely, so your rendering does not leak into other Minecraft mods."
 ---
 
 Usually, you do the rendering stuff like this.

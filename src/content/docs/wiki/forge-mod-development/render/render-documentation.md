@@ -1,5 +1,6 @@
 ---
 title: Rendering Documentation
+description: "Resources for learning how to render in Minecraft 1.12.2 mods, including the RenderBook."
 sidebar:
   label: Render Documentation
 ---

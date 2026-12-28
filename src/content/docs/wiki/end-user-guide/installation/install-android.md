@@ -1,5 +1,7 @@
 ---
 title: Installing Cleanroom Loader on Android
+seoTitle: "Install Cleanroom Loader on Android"
+description: "How to play Minecraft 1.12.2 with Cleanroom Loader on Android using Zalith Launcher 2."
 sidebar:
   label: Android
 ---

@@ -1,5 +1,7 @@
 ---
 title: Sidedness
+seoTitle: "Client and Server Sides - Forge 1.12.2 Modding"
+description: "The difference between the physical and logical client and server in Minecraft 1.12.2."
 ---
 
 ## Introduction

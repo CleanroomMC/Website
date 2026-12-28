@@ -1,5 +1,7 @@
 ---
 title: "E.g.1: draw vertices"
+seoTitle: "Draw Vertices with a VBO and VAO - RenderBook"
+description: "Example code for drawing a triangle from vertices and indices with OpenGL in Minecraft 1.12.2."
 sidebar:
   label: Draw vertices
 ---

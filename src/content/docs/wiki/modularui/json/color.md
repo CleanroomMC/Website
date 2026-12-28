@@ -1,5 +1,7 @@
 ---
 title: Color
+seoTitle: "JSON Colors - ModularUI"
+description: "The different ways to define a color in ModularUI JSON files, from hexadecimal numbers to color components."
 ---
 
 There are many different way to define color in JSON
