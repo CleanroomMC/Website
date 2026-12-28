@@ -1,0 +1,17 @@
+---
+import { tagSlug, tagUrl } from '../../lib/articles';
+
+interface Props {
+	tags: string[];
+}
+
+const tags = Astro.props.tags.filter(tagSlug);
+---
+
+{
+	tags.length > 0 && (
+		<ul class="cr-article-tags" aria-label="Tags">
+			{tags.map((tag) => <li><a href={tagUrl(tag)}>#{tag}</a></li>)}
+		</ul>
+	)
+}

@@ -1,0 +1,12 @@
+---
+import { isScheduled, type Article } from '../../lib/articles';
+
+interface Props {
+	article: Article;
+}
+
+const { article } = Astro.props;
+const status = article.data.draft ? 'Draft' : isScheduled(article) ? 'Scheduled' : undefined;
+---
+
+{status && <span class="cr-article-draft">{status}</span>}

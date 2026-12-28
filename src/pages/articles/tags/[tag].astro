@@ -1,0 +1,19 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import ArticleList from '../../../components/articles/ArticleList.astro';
+import { articleSidebar, feedHead, getArticles, getTags } from '../../../lib/articles';
+
+export async function getStaticPaths() {
+	return getTags(await getArticles()).map((tag) => ({ params: { tag: tag.slug }, props: { tag } }));
+}
+
+const { tag } = Astro.props;
+---
+
+<StarlightPage
+	frontmatter={{ title: `Articles tagged #${tag.label}`, description: `Cleanroom articles about ${tag.label}.`, tableOfContents: false, prev: false, next: false, head: feedHead }}
+	sidebar={articleSidebar(await getArticles())}
+>
+	<ArticleList articles={tag.articles} />
+	<p class="not-content cr-article-back"><a href="/articles/">← All articles</a></p>
+</StarlightPage>
