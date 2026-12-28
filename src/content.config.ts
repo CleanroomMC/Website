@@ -19,6 +19,7 @@ export const collections = {
     schema: docsSchema({
       extend: z.object({
         source_code_link: z.string().url().optional(),
+        seoTitle: z.string().optional(),
       }),
     }),
   }),

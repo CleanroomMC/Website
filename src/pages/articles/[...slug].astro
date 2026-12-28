@@ -5,7 +5,7 @@ import { render } from 'astro:content';
 import ArticleMeta from '../../components/articles/ArticleMeta.astro';
 import ArticleStatus from '../../components/articles/ArticleStatus.astro';
 import ArticleTags from '../../components/articles/ArticleTags.astro';
-import { articleSidebar, articleUrl, editUrl, feedHead, getArticles, type Article } from '../../lib/articles';
+import { articleHead, articleSidebar, articleUrl, editUrl, getArticles, type Article } from '../../lib/articles';
 
 export async function getStaticPaths() {
 	const articles = await getArticles();
@@ -27,7 +27,7 @@ const link = (a?: Article) => (a ? { link: articleUrl(a), label: a.data.title } 
 		editUrl: editUrl(article),
 		prev: link(older),
 		next: link(newer),
-		head: feedHead,
+		head: await articleHead(article, Astro.site ?? Astro.url),
 	}}
 	headings={headings}
 	sidebar={articleSidebar(await getArticles())}

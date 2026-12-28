@@ -8,8 +8,8 @@ interface Props {
   description?: string;
 }
 const {
-  title = 'Cleanroom - Minecraft, made new',
-  description = 'Cleanroom Minecraft: modern Java, modern rendering, and the Forge mods you already play.',
+  title = 'Cleanroom Loader - Modern Loader for Minecraft 1.12.2',
+  description = 'Cleanroom Loader is a modern fork of Forge for Minecraft 1.12.2. It runs on Java 25 and LWJGL 3, and works with about 99% of Forge mods.',
 } = Astro.props;
 const FONTS =
   'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@200..800&family=Lexend:wght@300..900&family=JetBrains+Mono:wght@400..700&display=swap';
@@ -22,6 +22,7 @@ const FONTS =
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={new URL('/', Astro.site ?? Astro.url).href} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="Cleanroom articles" href="/articles/rss.xml" />
     <meta property="og:title" content={title} />

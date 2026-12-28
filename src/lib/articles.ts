@@ -1,3 +1,4 @@
+import { getImage } from 'astro:assets';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { findContributor } from '../data/contributors';
 import { historyFor } from './git-history';
@@ -53,6 +54,46 @@ export function getTags(articles: Article[]) {
 		}
 	}
 	return [...tags.values()];
+}
+
+const ORG = { '@type': 'Organization', name: 'CleanroomMC', url: 'https://cleanroommc.com/', logo: 'https://cleanroommc.com/cleanroom.png' };
+
+export async function articleHead(article: Article, site: URL) {
+	const { title, description, date, authors, cover, coverAlt, tags } = article.data;
+	const url = new URL(articleUrl(article), site).href;
+	const modified = (updatedDate(article) ?? date).toISOString();
+	const share = cover && (await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' }));
+	const image = new URL(share ? share.src : `/og/articles/${article.id}.jpg`, site).href;
+	const people = authors.map(resolveAuthor).map((a) => ({ '@type': 'Person', name: a.name, ...(a.url && { url: a.url }) }));
+	const data = {
+		'@context': 'https://schema.org',
+		'@type': 'BlogPosting',
+		headline: title,
+		description,
+		image: [image],
+		datePublished: date.toISOString(),
+		dateModified: modified,
+		author: people.length ? people : ORG,
+		publisher: ORG,
+		mainEntityOfPage: url,
+		...(tags.length && { keywords: tags.join(', ') }),
+	};
+	const meta = (key: 'property' | 'name', name: string, content: string) => ({ tag: 'meta' as const, attrs: { [key]: name, content } });
+	return [
+		...feedHead,
+		meta('property', 'article:published_time', date.toISOString()),
+		meta('property', 'article:modified_time', modified),
+		...(share
+			? [
+					meta('property', 'og:image', image),
+					meta('property', 'og:image:type', 'image/jpeg'),
+					meta('property', 'og:image:alt', coverAlt || title),
+					meta('name', 'twitter:image', image),
+					meta('name', 'twitter:image:alt', coverAlt || title),
+				]
+			: []),
+		{ tag: 'script' as const, attrs: { type: 'application/ld+json' }, content: JSON.stringify(data).replace(/</g, '\\u003c') },
+	];
 }
 
 export const feedHead = [
