@@ -20,3 +20,8 @@ export const contributors: Contributor[] = [
 	{ name: 'Rad', github: 'Radk6', avatar: 'https://avatars.githubusercontent.com/u/10137?v=4' },
 	{ name: 'Mari', github: 'BriefMarigold4', avatar: 'https://avatars.githubusercontent.com/u/90279022?v=4' },
 ];
+
+export function findContributor(name: string) {
+	const key = name.trim().toLowerCase();
+	return contributors.find((c) => [c.name, c.github, ...(c.aliases ?? [])].some((n) => n?.toLowerCase() === key));
+}
