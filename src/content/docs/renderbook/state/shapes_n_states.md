@@ -1,5 +1,6 @@
 ---
 title: Shapes and GL states
+description: "Example code for drawing 2D shapes while handling OpenGL states correctly in Minecraft 1.12.2."
 ---
 
 ## EG1

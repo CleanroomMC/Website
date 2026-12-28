@@ -1,5 +1,7 @@
 ---
 title: Minecraft 1.12.2 Renderbook
+seoTitle: "Minecraft 1.12.2 Rendering Tutorial - RenderBook"
+description: "Learn rendering for Minecraft 1.12.2 mods, from OpenGL states and blending to shaders, buffers and stencils, with examples you can copy."
 ---
 
 This section aims to serve as a tutorial for Minecraft 1.12.2 rendering, _**but**_

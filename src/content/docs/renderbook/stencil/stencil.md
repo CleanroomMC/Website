@@ -1,5 +1,7 @@
 ---
 title: Stencil
+seoTitle: "Stencil Mask Example - RenderBook"
+description: "Example code for enabling the stencil buffer and creating a mask in Minecraft 1.12.2."
 ---
 
 ## E.g.1: create a mask

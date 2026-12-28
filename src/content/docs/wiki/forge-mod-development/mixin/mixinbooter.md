@@ -1,8 +1,10 @@
 ---
 title: MixinBooter
+seoTitle: "MixinBooter: Mixins for Minecraft 1.12.2"
+description: "MixinBooter lets mixins that target other mods work on Minecraft 1.8 to 1.12.2. See its features and how to use it in your mod."
 ---
 
-## Allows any mixins that work on mods to work effortlessly on 1.8 - 1.12.2
+## Allows any mixins that work on mods to work effortlessly on 1.12.2
 
 - Current Mixin Version: [CleanMix 0.2.9 by CleanroomMC, a fork of SpongePowered/Fabric Mixin (0.8.7)](https://github.com/CleanroomMC/CleanMix)
 

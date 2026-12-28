@@ -1,5 +1,6 @@
 ---
 title: NIO ByteBuffer
+description: "Tips for using NIO ByteBuffer with OpenGL and LWJGL: position, limit, remaining, and how GL functions read your data."
 ---
 
 When it comes to OpenGL with Java, we use NIO `ByteBuffer` for off-heap memory a lot.

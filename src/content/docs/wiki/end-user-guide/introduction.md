@@ -1,5 +1,7 @@
 ---
 title: Cleanroom Loader
+seoTitle: "What Is Cleanroom Loader?"
+description: "Cleanroom Loader is a modern fork of Forge for Minecraft 1.12.2, with Java 25, LWJGL 3 and support for about 99% of Forge mods."
 sidebar:
   label: Introduction
 ---

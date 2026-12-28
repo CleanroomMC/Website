@@ -1,5 +1,7 @@
 ---
 title: Preface
+seoTitle: "Introduction to Mixins for Minecraft 1.12.2"
+description: "What to know before you use mixins in a Minecraft 1.12.2 mod, and what they can do."
 ---
 
 :::danger[Before reading]

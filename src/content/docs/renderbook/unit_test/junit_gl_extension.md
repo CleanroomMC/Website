@@ -1,5 +1,6 @@
 ---
 title: JUnit GL Extension
+description: "A JUnit extension that lets you write unit tests for OpenGL code."
 ---
 
 ## `GLTestExtension`

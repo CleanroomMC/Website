@@ -1,5 +1,6 @@
 ---
 title: Buffer Objects
+description: "An intro to OpenGL buffer objects, such as VBOs and EBOs, with their GL constants and what each one is for."
 ---
 
 There are many kinds of OpenGL buffer objects. Here's an intro.

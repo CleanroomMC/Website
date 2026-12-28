@@ -1,5 +1,6 @@
 ---
 title: Themes
+description: "How to create, register and reload ModularUI themes, for mod developers and resource packs."
 ---
 
 > [!IMPORTANT]

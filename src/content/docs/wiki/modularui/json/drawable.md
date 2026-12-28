@@ -1,5 +1,7 @@
 ---
 title: Drawable
+seoTitle: "JSON Drawables - ModularUI"
+description: "How to define drawables, such as images and backgrounds, in ModularUI JSON files."
 ---
 
 This page is about defining drawables in json files. These are used in backgrounds on themes for example.

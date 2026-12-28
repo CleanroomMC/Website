@@ -1,5 +1,6 @@
 ---
 title: Command Data Flow
+description: "How OpenGL commands and data travel from the CPU to the GPU, explained for Minecraft 1.12.2 modders."
 ---
 
 This part is going to help you to form an idea of how GL commands work.

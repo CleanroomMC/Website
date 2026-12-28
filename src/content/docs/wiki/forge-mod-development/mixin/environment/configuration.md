@@ -1,5 +1,7 @@
 ---
 title: Configuration
+seoTitle: "Mixin Configuration File - Minecraft 1.12.2"
+description: "What goes in a mixin configuration file for Minecraft 1.12.2, with an example and an explanation of each option."
 ---
 
 A typical mixin configuration file looks like this:

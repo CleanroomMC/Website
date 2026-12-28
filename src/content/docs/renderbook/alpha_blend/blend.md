@@ -1,5 +1,6 @@
 ---
 title: Blend
+description: "How OpenGL blending combines a pixel with the framebuffer, with the RGB and alpha formulas and blend factors for Minecraft 1.12.2."
 ---
 
 In the fixed-function pipeline, we use blending to combine the color of a fragment (pixel) with the color already in the framebuffer.

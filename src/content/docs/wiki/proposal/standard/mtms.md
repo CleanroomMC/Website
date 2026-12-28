@@ -1,5 +1,7 @@
 ---
 title: MTMS
+seoTitle: "MTMS: Minecraft Technical Metric System"
+description: "Gliese's Minecraft Technical Metric System (MTMS) is a standard for realistic and consistent processing chains in modded Minecraft."
 ---
 
 Below is the full extract (with format modifications) taken from [**Gliese832's** `minecraft-technical-metric-system` repository](https://github.com/Gliese-832-c/minecraft-technical-metric-system/blob/version_1.2.0), with his consent:

@@ -1,5 +1,7 @@
 ---
 title: Registration
+seoTitle: "Register Mixins with MixinBooter"
+description: "How to register mixins with MixinBooter in Minecraft 1.12.2, for vanilla and Forge classes or for other mods."
 ---
 
 Before registering mixins via MixinBooter, you have to consider how your mixins affect the game.

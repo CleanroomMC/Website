@@ -1,5 +1,6 @@
 ---
 title: Rotate a plane
+description: "Example code for rotating a plane when rendering in Minecraft 1.12.2 with the Tessellator and quaternions."
 sidebar:
   label: Rotation and Quaternion
 ---

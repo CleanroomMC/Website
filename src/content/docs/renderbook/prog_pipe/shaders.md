@@ -1,5 +1,6 @@
 ---
 title: Shaders
+description: "How to create, compile and link OpenGL shaders in a Minecraft 1.12.2 mod."
 ---
 
 These three lines are exactly how we create a shader.

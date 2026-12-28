@@ -1,5 +1,7 @@
 ---
 title: Synced gui tutorial
+seoTitle: "Synced GUI Tutorial - ModularUI"
+description: "Build a ModularUI GUI that syncs data between the server and the client, opened from a block or an item."
 sidebar:
   label: Synced GUI Tutorial
 ---

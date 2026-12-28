@@ -1,5 +1,6 @@
 ---
 title: Colouring Blocks and Items
+description: "How to color blocks and items in Forge 1.12.2 with IBlockColor and IItemColor, statically or dynamically."
 ---
 
 - Colouring a block or item statically or dynamically

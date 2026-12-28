@@ -1,5 +1,7 @@
 ---
 title: Theme
+seoTitle: "JSON Themes - ModularUI"
+description: "What a ModularUI theme file looks like, with an example and the properties you can set."
 ---
 
 Make sure to check out [how to register themes](/wiki/modularui/themes/).

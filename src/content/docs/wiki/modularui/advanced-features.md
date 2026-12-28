@@ -1,5 +1,6 @@
 ---
 title: Advanced GUI Features
+description: "Advanced ModularUI features for Minecraft mod GUIs, such as opening several panels at once."
 ---
 
 ## Opening multiple panels

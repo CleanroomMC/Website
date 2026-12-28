@@ -1,5 +1,7 @@
 ---
 title: JVM Arguments
+seoTitle: "Best JVM Arguments for Minecraft 1.12.2 on Java 25"
+description: "Which JVM arguments still help Minecraft 1.12.2 on Java 25, how much RAM to set, and when to use ZGC or G1GC with Cleanroom Loader."
 ---
 
 ## Overview

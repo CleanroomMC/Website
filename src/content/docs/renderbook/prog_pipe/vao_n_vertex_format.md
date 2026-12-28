@@ -1,5 +1,6 @@
 ---
 title: VAO Reference Behavior
+description: "What a VAO remembers: how vertex attributes, VBOs and the EBO are referenced while a vertex array is bound."
 ---
 
 - VAO keeps references to all the vertex attribute configurations set while it is bound.
