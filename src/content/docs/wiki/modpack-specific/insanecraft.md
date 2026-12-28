@@ -17,7 +17,7 @@ Back up your instance before applying any of these changes.
 1. Install the latest version of InsaneCraft
 2. Move the pack to Cleanroom Loader
    - **(Prism/MultiMC)** - Download the latest [Cleanroom Loader MMC instance](https://download.cleanroommc.com) and copy the `minecraft` (or `.minecraft`) folder from the InsaneCraft instance to it.
-   - **(CurseForge/Modrinth/ATLauncher/GDLauncher)** - Install the Cleanroom Relauncher mod
+   - **(CurseForge/Modrinth/ATLauncher/GDLauncher)** - Install the [Cleanroom Relauncher](https://www.curseforge.com/minecraft/mc-mods/cleanroom-relauncher) mod
 3. Update Had Enough Items
 4. Remove BetterFPS, FastFurnace, FastWorkbench, FoamFix, LibrarianLib, NotEnoughIDs, Performant, RandomPatches, Shadowfacts' Forgelin, Spark, Surge and SwingThroughGrass
 5. Install Forgelin-Continuous, Fugue, LibrarianLib-Continuous, Roughly Enough IDs and Scalar Legacy

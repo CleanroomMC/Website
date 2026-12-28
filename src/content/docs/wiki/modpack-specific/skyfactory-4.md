@@ -17,7 +17,7 @@ Back up your instance before applying any of these changes.
 1. Install the latest version of SkyFactory 4
 2. Move the pack to Cleanroom Loader
    - **(Prism/MultiMC)** - Download the latest [Cleanroom Loader MMC instance](https://download.cleanroommc.com) and copy the `minecraft` (or `.minecraft`) folder from the SkyFactory 4 instance to it.
-   - **(CurseForge/Modrinth/ATLauncher/GDLauncher)** - Install the Cleanroom Relauncher mod
+   - **(CurseForge/Modrinth/ATLauncher/GDLauncher)** - Install the [Cleanroom Relauncher](https://www.curseforge.com/minecraft/mc-mods/cleanroom-relauncher) mod
 3. Update Flux Networks and CraftTweaker to the latest version
 4. Replace Mekanism and Mekanism Generators with their "Community Edition" equivalents
 5. Remove Clumps, FastFurnace, FastWorkbench, FoamFix, Just Enough Items, Mercurius, Shadowfacts' Forgelin, Surge, SwingThroughGrass, and Toast Control

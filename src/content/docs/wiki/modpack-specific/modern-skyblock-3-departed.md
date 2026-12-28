@@ -17,7 +17,7 @@ Back up your instance before applying any of these changes.
 1. Install the latest version of Modern Skyblock 3: Departed
 2. Move the pack to Cleanroom Loader
    - **(Prism/MultiMC)** - Download the latest [Cleanroom Loader MMC instance](https://download.cleanroommc.com) and copy the `minecraft` (or `.minecraft`) folder from the Modern Skyblock 3: Departed instance to it.
-   - **(CurseForge/Modrinth/ATLauncher/GDLauncher)** - Install the Cleanroom Relauncher mod
+   - **(CurseForge/Modrinth/ATLauncher/GDLauncher)** - Install the [Cleanroom Relauncher](https://www.curseforge.com/minecraft/mc-mods/cleanroom-relauncher) mod
 3. Update Corail Tombstone, HammerCore (HammerLib), iChunUtil, JourneyMap (to 5.7.1p3), Flux Networks, Mekanism, Mekanism Generators, Mekanism Tools, Simply Jetpacks 2 and ThaumicJEI to their latest versions
 4. Remove Bed Patch, BetterFPS, Clumps, Diet Hopper, Fast Leaf Decay, FastWorkbench, FoamFix, Just Enough Items, NetherPortalFix, NotEnoughIDs, RandomPatches, Shadowfacts' Forgelin and ToastControl
 5. Install Forgelin-Continuous, Fugue, Had Enough Items, Roughly Enough IDs and Scalar Legacy

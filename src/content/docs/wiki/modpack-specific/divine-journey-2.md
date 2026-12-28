@@ -17,7 +17,7 @@ Back up your instance before applying any of these changes.
 1. Install the latest version of Divine Journey 2
 2. Move the pack to Cleanroom Loader
    - **(Prism/MultiMC)** - Download the latest [Cleanroom Loader MMC instance](https://download.cleanroommc.com) and copy the `minecraft` (or `.minecraft`) folder from the Divine Journey 2 instance to it.
-   - **(CurseForge/Modrinth/ATLauncher/GDLauncher)** - Install the Cleanroom Relauncher mod
+   - **(CurseForge/Modrinth/ATLauncher/GDLauncher)** - Install the [Cleanroom Relauncher](https://www.curseforge.com/minecraft/mc-mods/cleanroom-relauncher) mod
 3. Update JEI Utilities, Recurrent Complex, Universal Tweaks, ZenUtils and VintageFix
 4. Remove Clumps, ConfigAnytime, FermiumASM, Just Enough Items, MixinBooter, NotEnoughIDs and Spark
 5. Install Fugue, Had Enough Items, Roughly Enough IDs, Flare and Scalar Legacy
