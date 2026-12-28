@@ -5,6 +5,7 @@ import starlightSidebarTopics from 'starlight-sidebar-topics';
 import { wiki, groovyScript, renderbook } from './src/sidebar.mjs';
 import { zhEnabled } from './src/data/flags.mjs';
 import { lastModified } from './src/lib/lastmod.mjs';
+import { figures } from './src/lib/figures.mjs';
 import { aeroDay, aeroNight } from './src/styles/ec-themes.mjs';
 
 const FONTS =
@@ -13,6 +14,7 @@ const FONTS =
 export default defineConfig({
 	site: 'https://cleanroommc.com',
 	integrations: [
+		figures(),
 		sitemap({
 			...(zhEnabled && { i18n: { defaultLocale: 'root', locales: { root: 'en', zh: 'zh-CN' } } }),
 			serialize: (item) => ({ ...item, lastmod: lastModified(new URL(item.url).pathname) }),
