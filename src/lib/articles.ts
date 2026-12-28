@@ -1,10 +1,13 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { contributors } from '../data/contributors';
+import { findContributor } from '../data/contributors';
+import { historyFor } from './git-history';
 
 export type Article = CollectionEntry<'articles'>;
 
+export const isScheduled = (article: Article) => article.data.date.valueOf() > Date.now();
+
 export async function getArticles(): Promise<Article[]> {
-	const all = await getCollection('articles', ({ data }) => import.meta.env.DEV || !data.draft);
+	const all = await getCollection('articles', (article) => import.meta.env.DEV || (!article.data.draft && !isScheduled(article)));
 	return all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
@@ -18,17 +21,55 @@ export function readingMinutes(body = '') {
 	return Math.max(1, Math.round(words / 220));
 }
 
+const day = (date: Date) => date.toISOString().slice(0, 10);
+
+export function updatedDate(article: Article) {
+	const commit = article.filePath ? historyFor(article.filePath)?.commits[0] : undefined;
+	const updated = article.data.updated ?? (commit && new Date(commit.date * 1000));
+	return updated && day(updated) > day(article.data.date) ? updated : undefined;
+}
+
+export const editUrl = (article: Article) =>
+	article.filePath ? `https://github.com/CleanroomMC/Website/edit/main/${article.filePath}` : false;
+
+export const tagSlug = (tag: string) =>
+	tag
+		.trim()
+		.toLowerCase()
+		.replace(/[^\p{L}\p{N}]+/gu, '-')
+		.replace(/^-|-$/g, '');
+
+export const tagUrl = (tag: string) => `/articles/tags/${tagSlug(tag)}/`;
+
+export function getTags(articles: Article[]) {
+	const tags = new Map<string, { slug: string; label: string; articles: Article[] }>();
+	for (const article of articles) {
+		for (const label of article.data.tags) {
+			const slug = tagSlug(label);
+			if (!slug) continue;
+			const tag = tags.get(slug) ?? { slug, label, articles: [] };
+			if (!tag.articles.includes(article)) tag.articles.push(article);
+			tags.set(slug, tag);
+		}
+	}
+	return [...tags.values()];
+}
+
+export const feedHead = [
+	{ tag: 'link' as const, attrs: { rel: 'alternate', type: 'application/rss+xml', title: 'Cleanroom articles', href: '/articles/rss.xml' } },
+];
+
 export interface ArticleAuthor {
 	name: string;
 	avatar?: string;
 	url?: string;
 }
 
-export function resolveAuthor(name: string): ArticleAuthor {
-	const key = name.trim().toLowerCase();
-	const known = contributors.find((c) => [c.name, c.github, ...(c.aliases ?? [])].some((n) => n?.toLowerCase() === key));
+export function resolveAuthor(author: Article['data']['authors'][number]): ArticleAuthor {
+	if (typeof author !== 'string') return author;
+	const known = findContributor(author);
 	const avatar = known?.avatar?.includes('avatars.githubusercontent.com') ? `${known.avatar}${known.avatar.includes('?') ? '&' : '?'}s=64` : known?.avatar;
-	return { name: known?.name ?? name, avatar, url: known?.github ? `https://github.com/${known.github}` : undefined };
+	return { name: known?.name ?? author, avatar, url: known?.github ? `https://github.com/${known.github}` : undefined };
 }
 
 export const articleSidebar = (articles: Article[]) => [

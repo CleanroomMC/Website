@@ -3,24 +3,52 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import ArticleMeta from '../../components/articles/ArticleMeta.astro';
-import { articleSidebar, getArticles, type Article } from '../../lib/articles';
+import ArticleStatus from '../../components/articles/ArticleStatus.astro';
+import ArticleTags from '../../components/articles/ArticleTags.astro';
+import { articleSidebar, articleUrl, editUrl, feedHead, getArticles, type Article } from '../../lib/articles';
 
 export async function getStaticPaths() {
 	const articles = await getArticles();
-	return articles.map((article) => ({ params: { slug: article.id }, props: { article } }));
+	return articles.map((article, i) => ({
+		params: { slug: article.id },
+		props: { article, newer: articles[i - 1], older: articles[i + 1] },
+	}));
 }
 
-const { article } = Astro.props as { article: Article };
+const { article, newer, older } = Astro.props;
 const { Content, headings } = await render(article);
-const sidebar = articleSidebar(await getArticles());
+const link = (a?: Article) => (a ? { link: articleUrl(a), label: a.data.title } : false);
 ---
 
-<StarlightPage frontmatter={{ title: article.data.title, description: article.data.description }} headings={headings} sidebar={sidebar}>
+<StarlightPage
+	frontmatter={{
+		title: article.data.title,
+		description: article.data.description,
+		editUrl: editUrl(article),
+		prev: link(older),
+		next: link(newer),
+		head: feedHead,
+	}}
+	headings={headings}
+	sidebar={articleSidebar(await getArticles())}
+>
 	<div class="not-content cr-article-head">
 		<ArticleMeta article={article} />
-		{article.data.draft && <span class="cr-article-draft">Draft</span>}
+		<ArticleTags tags={article.data.tags} />
+		<ArticleStatus article={article} />
 	</div>
-	{article.data.cover && <Image class="cr-article-cover" src={article.data.cover} alt={article.data.coverAlt} width={1440} />}
+	{
+		article.data.cover && (
+			<Image
+				class="cr-article-cover"
+				src={article.data.cover}
+				alt={article.data.coverAlt}
+				widths={[480, 768, 1080, 1440]}
+				sizes="(max-width: 50rem) calc(100vw - 2rem), 720px"
+				priority
+			/>
+		)
+	}
 	<Content />
 	<p class="not-content cr-article-back"><a href="/articles/">← All articles</a></p>
 </StarlightPage>

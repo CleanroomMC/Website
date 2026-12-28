@@ -1,5 +1,5 @@
 ---
-import { formatDate, readingMinutes, resolveAuthor, type Article } from '../../lib/articles';
+import { formatDate, readingMinutes, resolveAuthor, updatedDate, type Article } from '../../lib/articles';
 
 interface Props {
 	article: Article;
@@ -7,11 +7,18 @@ interface Props {
 }
 
 const { article, authors = true } = Astro.props;
+const updated = updatedDate(article);
 const people = authors ? article.data.authors.map(resolveAuthor) : [];
 ---
 
 <div class="cr-article-meta">
 	<time datetime={article.data.date.toISOString()}>{formatDate(article.data.date)}</time>
+	{updated && (
+		<>
+			<span aria-hidden="true">·</span>
+			<span>Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time></span>
+		</>
+	)}
 	<span aria-hidden="true">·</span>
 	<span>{readingMinutes(article.body)} min read</span>
 	{
