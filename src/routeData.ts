@@ -6,8 +6,14 @@ const OG_WIDTH = 1200;
 const OG_HEIGHT = 630;
 
 export const onRequest = defineRouteMiddleware(async (context) => {
-	const { entry, head, siteTitle } = context.locals.starlightRoute;
+	const { entry, head, siteTitle, toc } = context.locals.starlightRoute;
 	const has = (key: string, value: string) => head.some((h) => h.attrs?.[key] === value);
+
+	const [top, first] = toc?.items ?? [];
+	if (top?.slug === '_top' && first?.text.trim() === top.text) {
+		top.children = first.children;
+		toc?.items.splice(1, 1);
+	}
 
 	if (entry.filePath && entry.id !== '404') {
 		const doc = entry as CollectionEntry<'docs'>;
