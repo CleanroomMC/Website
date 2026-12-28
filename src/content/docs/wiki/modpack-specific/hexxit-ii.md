@@ -27,7 +27,7 @@ Back up your instance before applying any of these changes.
    - BiblioCraft → BiblioCraft Reshelved
    - OpenBlocks → OpenBlocks Reopened
    - OpenModsLib → Merged in OpenBlocks Reopened 
-
+4. Install Fugue and Scalar Legacy.
 ## Known issues
 
 The Nyx → Hyxcate swap and the Roguelike Dungeons downgrade haven’t been fully tested yet.

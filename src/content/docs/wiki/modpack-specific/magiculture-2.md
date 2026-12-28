@@ -18,11 +18,6 @@ Back up your instance before applying any of these changes.
 2. Move the pack to Cleanroom Loader
    - **(Prism/MultiMC)** - Download the latest [Cleanroom Loader MMC instance](https://download.cleanroommc.com) and copy the `minecraft` (or `.minecraft`) folder from the Magiculture 2 instance to it.
    - **(CurseForge/Modrinth/ATLauncher/GDLauncher)** - Install the Cleanroom Relauncher mod
-3. Update Chibi, Had Enough Items, RenderLib and UniversalTweaks
-4. Remove BetterFPS, Clumps, ConfigAnytime, EntityCulling, FastWorkbench, FoamFix, Max Potion ID Extender, MixinBooter, MixinBootstrap, NotEnoughIDs, Old Java Warning, RandomPatches, Shadowfacts' Forgelin and Spark
-5. Install Forgelin-Continuous, Fugue, Roughly Enough IDs and Scalar Legacy
-6. Set `mixin.dynamic_resources` to `false` in `vintagefix.properties` and `Parallel Model Loader` to `false` in `stellar_core.cfg`, otherwise the game won't load or you'll get performance issues
-7. Set Mipmap levels to 4 in the settings
 
 ## Known issues
 
