@@ -45,6 +45,7 @@ Back up your instance before applying any of these changes.
    +<tekkit2jc:edible:2>.setAspects(<aspect:sensus> * 3, <aspect:herba> * 2, <aspect:desiderium> * 5, <aspect:potentia> * 1);
    +<ic2:blockexplosive:1>.setAspects(<aspect:metallum> * 201, <aspect:potentia> * 201, <aspect:mortuus> * 99, <aspect:ignis> * 37, <aspect:perditio> * 37, <aspect:alkimia> * 18);
    ```
+8. Install Fugue and Scalar Legacy
 
 ## Known issues
 

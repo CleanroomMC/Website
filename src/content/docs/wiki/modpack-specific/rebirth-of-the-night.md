@@ -20,7 +20,7 @@ Back up your instance before applying any of these changes.
    - **(CurseForge/Modrinth/ATLauncher/GDLauncher)** - Install the Cleanroom Relauncher mod
 3. Update Fixeroo, Had Enough Items, and UniversalTweaks
 4. Remove Alfheim, ConfigAnytime, EntityCulling (by Meldexun), FermiumASM, FermiumBooter, MixinBooter, MixinBootstrap, Mixin Compatibility and Red Core
-5. Install FermiumBooterDepoliticization, Fugue and Scalar Legacy
+5. Install Fugue and Scalar Legacy
 
 ## Known issues
 
