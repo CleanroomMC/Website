@@ -10,13 +10,13 @@ macOS is not well-supported by Cleanroom, and may or may not work for you
 
 ### About Launchers
 
-The recommended way to run Cleanroom Loader is with a **MultiMC-based launcher**, such as **[Prism Launcher](https://prismlauncher.org/download/windows/)** or **[PolyMC](https://polymc.org/download/)**.<br>  
+The recommended way to run Cleanroom Loader is with a **MultiMC-based launcher**, such as **[Prism Launcher](https://prismlauncher.org/download/windows/)** or **[MultiMC](https://multimc.org/)**.<br>  
 These are officially supported because other launchers may not properly handle the removal of certain vanilla libraries.<br>
 
 ### Manual Install
 
 :::note[Note]
-Importing Cleanroom Loader instance is only supported on MultiMC-based launchers. For other launchers, use the installer jar.
+The installer jar works for MultiMC-based launchers and the official Minecraft Launcher. The MMC zip only works on MultiMC-based launchers. For any other launcher, use [Cleanroom Relauncher](#cleanroom-relauncher).
 :::
 Steps:
 1. Add [Fugue](https://www.curseforge.com/minecraft/mc-mods/fugue) to your mod folder<br>
@@ -25,12 +25,15 @@ Steps:
    *(it will not load in a Forge environment)*
 3. ⚠️ **Warning:** Make sure your instance does not include problematic or deprecated mods.<br>
    See [Preparing your modpack](/wiki/end-user-guide/preparing-your-modpack/) for more details.
-4. Download the `Cleanroom-MMC-instance` archive from the [Releases page](https://github.com/CleanroomMC/Cleanroom/releases).
-5. Import it into your launcher.<br>
-   *(Alternatively, unzip the patches and JSON files into an existing 1.12 instance.)*
-6. In your launcher, select the `javaw.exe` path of your **Java 25 installation**. (`javaw.exe` will not produce any command-line output and it the one that should be used in normal cases, while `java.exe` will produce a command-line output)
-7. *(Optional)* Add JVM arguments as described in the [JVM Arguments](/wiki/end-user-guide/args/) section.
-8. Copy over the `/.minecraft` folder (can also be named `/minecraft` folder) from your modpack over to your Cleanroom instance.
+4. Install Cleanroom in one of these ways. Both files are on the [Releases page](https://github.com/CleanroomMC/Cleanroom/releases).
+   - **Installer:** Download `cleanroom-x.x.x-installer.jar` and run it.
+     - **Prism Launcher or MultiMC:** Choose **Install Profile for MultiMC/PolyMC/Prism**. Select the launcher's folder to create a new instance, or an existing 1.12.2 instance to replace its Forge with Cleanroom. Back up an existing instance first.
+     - **Official launcher:** Choose **Install Client**.
+   - **MMC zip:** Download `cleanroom-x.x.x.zip` and import it into Prism Launcher or MultiMC.<br>
+     *(Alternatively, unzip it into the root folder of an existing 1.12.2 instance.)*
+5. In your launcher, select the `javaw.exe` path of your **Java 25 installation**. (`javaw.exe` will not produce any command-line output and it the one that should be used in normal cases, while `java.exe` will produce a command-line output)
+6. *(Optional)* Add JVM arguments as described in the [JVM Arguments](/wiki/end-user-guide/args/) section.
+7. If you created a new instance, copy over the `/.minecraft` folder (can also be named `/minecraft` folder) from your modpack over to your Cleanroom instance.
 
 ### Cleanroom Relauncher
 
@@ -57,6 +60,6 @@ Steps:
   Cleanroom Relauncher will check for cleanroom updates. Therefore, the UI will launch when an update rolls out.
   :::
 - ⚠️ **Warning:** Not all launchers are compatible with Cleanroom Loader. <br> Supported launchers:
-    - ✅ MultiMC-based launchers (**Prism Launcher, PolyMC, etc.**)
+    - ✅ MultiMC-based launchers (**Prism Launcher, MultiMC, etc.**)
     - ⚠️ CurseForge Launcher *(limited support)*
     - ⚠️ Official Minecraft Launcher *(limited support)*
