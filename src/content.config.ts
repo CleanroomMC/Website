@@ -24,7 +24,7 @@ export const collections = {
     }),
   }),
   articles: defineCollection({
-    loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/articles' }),
+    loader: glob({ pattern: ['**/[^_]*.{md,mdx}', '!**/_*/**'], base: './src/content/articles' }),
     schema: ({ image }) =>
       z.object({
         title: z.string(),
