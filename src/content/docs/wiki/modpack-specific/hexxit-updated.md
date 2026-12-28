@@ -17,7 +17,7 @@ Back up your instance before applying any of these changes.
 1. Install the latest version of Hexxit Updated
 2. Move the pack to Cleanroom Loader
    - **(Prism/MultiMC)** - Download the latest [Cleanroom Loader MMC instance](https://download.cleanroommc.com) and copy the `minecraft` (or `.minecraft`) folder from the Hexxit Updated instance to it.
-   - **(CurseForge/Modrinth/ATLauncher/GDLauncher)** - Install the Cleanroom Relauncher mod
+   - **(CurseForge/Modrinth/ATLauncher/GDLauncher)** - Install the [Cleanroom Relauncher](https://www.curseforge.com/minecraft/mc-mods/cleanroom-relauncher) mod
 3. Remove AttributeFix, BetterFPS, Born in a Barn, FastFurnace, FastWorkbench, FoamFix, Just Enough Items, Performant, Phosphor, RandomPatches, Not Enough IDs, Surge, ToastControl and Unloader
 4. Install Fugue, Had Enough Items, Roughly Enough IDs and Scalar Legacy
 

@@ -17,7 +17,7 @@ Back up your instance before applying any of these changes.
 1. Install the latest version of Infinite Alchemy
 2. Move the pack to Cleanroom Loader
    - **(Prism/MultiMC)** - Download the latest [Cleanroom Loader MMC instance](https://download.cleanroommc.com) and copy the `minecraft` (or `.minecraft`) folder from the Infinite Alchemy instance to it.
-   - **(CurseForge/Modrinth/ATLauncher/GDLauncher)** - Install the Cleanroom Relauncher mod
+   - **(CurseForge/Modrinth/ATLauncher/GDLauncher)** - Install the [Cleanroom Relauncher](https://www.curseforge.com/minecraft/mc-mods/cleanroom-relauncher) mod
 3. Update Chibi, Fluidlogged API, GroovyScript, Had Enough Items, JEI Utilities, Nothirium, Roughly Enough IDs, Stellar Core, UniversalTweaks and VintageFix
 4. Remove Clumps, ConfigAnytime, MixinBooter, MixinBootstrap, Mouse Tweaks, Quark and Shadowfacts' Forgelin
 5. Install Forgelin-Continuous, Fugue, Mouse Tweaks Unofficial, Quark: RotN Edition and Scalar Legacy

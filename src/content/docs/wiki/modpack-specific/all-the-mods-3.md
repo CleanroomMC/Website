@@ -17,10 +17,10 @@ Back up your instance before applying any of these changes.
 1. Install the latest version of ATM3
 2. Move the pack to Cleanroom Loader
    - **(Prism/MultiMC)** - Download the latest [Cleanroom Loader MMC instance](https://download.cleanroommc.com) and copy the `minecraft` (or `.minecraft`) folder from the ATM3 instance to it.
-   - **(CurseForge/Modrinth/ATLauncher/GDLauncher)** - Install the Cleanroom Relauncher mod
+   - **(CurseForge/Modrinth/ATLauncher/GDLauncher)** - Install the [Cleanroom Relauncher](https://www.curseforge.com/minecraft/mc-mods/cleanroom-relauncher) mod
 3. Update EnderCore and Ender IO
 4. Remove AI Improvements, Bed Patch, BetterFPS, Diet Hopper, FastWorkbench, Fence Jumper, FoamFix, HelpFixer, Just Enough Items, LibrarianLib, NotEnoughIDs, Quick Leaf Decay, RandomPatches, Shadowfacts' Forgelin, Spark, Toast Control and Unloader
-4. Install Forgelin-Continuous, Fugue, Had Enough Items, LibrarianLib-Continuous, Roughly Enough IDs and Scalar Legacy
+5. Install Forgelin-Continuous, Fugue, Had Enough Items, LibrarianLib-Continuous, Roughly Enough IDs and Scalar Legacy
 
 ## Known issues
 

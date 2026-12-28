@@ -17,7 +17,7 @@ Back up your instance before applying any of these changes.
 1. Install the latest version of Basically Just Rocket Science
 2. Move the pack to Cleanroom Loader
    - **(Prism/MultiMC)** - Download the latest [Cleanroom Loader MMC instance](https://download.cleanroommc.com) and copy the `minecraft` (or `.minecraft`) folder from the Basically Just Rocket Science instance to it.
-   - **(CurseForge/Modrinth/ATLauncher/GDLauncher)** - Install the Cleanroom Relauncher mod
+   - **(CurseForge/Modrinth/ATLauncher/GDLauncher)** - Install the [Cleanroom Relauncher](https://www.curseforge.com/minecraft/mc-mods/cleanroom-relauncher) mod
 3. Remove BetterFPS, Clumps, Fast Leaf Decay, Just Enough Items, Quark and SwingThroughGrass
 4. Install Fugue, Had Enough Items, Quark: RotN Edition and Scalar Legacy
 

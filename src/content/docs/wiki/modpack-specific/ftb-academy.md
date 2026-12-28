@@ -17,7 +17,7 @@ Back up your instance before applying any of these changes.
 1. Install the latest version of FTB Academy
 2. Move the pack to Cleanroom Loader
    - **(Prism/MultiMC)** - Download the latest [Cleanroom Loader MMC instance](https://download.cleanroommc.com) and copy the `minecraft` (or `.minecraft`) folder from the FTB Academy instance to it.
-   - **(CurseForge/Modrinth/ATLauncher/GDLauncher)** - Install the Cleanroom Relauncher mod
+   - **(CurseForge/Modrinth/ATLauncher/GDLauncher)** - Install the [Cleanroom Relauncher](https://www.curseforge.com/minecraft/mc-mods/cleanroom-relauncher) mod
 3. Update Chisel, Dynamic Trees, Dynamic Trees - Traverse, JourneyMap (to 5.7.1p3) and MineTogether
 4. Remove BetterFPS, Clumps, Diet Hopper, Fast Leaf Decay, FastFurance, FastWorkbench, FoamFix, Just Enough Items, NetherPortalFix, Phosphor, RandomPatches, Shadowfacts' Forgelin and VanillaFix
 5. Install Forgelin-Continuous, Fugue, Had Enough Items and Scalar Legacy

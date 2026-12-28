@@ -17,7 +17,7 @@ Back up your instance before applying any of these changes.
 1. Install the latest version of Hexxit II
 2. Move the pack to Cleanroom Loader
    - **(Prism/MultiMC)** - Download the latest [Cleanroom Loader MMC instance](https://download.cleanroommc.com) and copy the `minecraft` (or `.minecraft`) folder from the Hexxit II instance to it.
-   - **(Technic Launcher)** - Install the Cleanroom Relauncher mod
+   - **(Technic Launcher)** - Install the [Cleanroom Relauncher](https://www.curseforge.com/minecraft/mc-mods/cleanroom-relauncher) mod
 3. Replace these mods:
    - Construct’s Armory → Antique Armory
    - Natura → Natura Legacy
