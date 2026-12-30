@@ -4,7 +4,7 @@ import { zhEnabled } from './flags.mjs';
 export const site = {
   name: 'Cleanroom',
   github: 'https://github.com/CleanroomMC',
-  discord: 'https://discord.gg/mAQh8xqvk',
+  discord: 'https://discord.gg/XTTwqQd4tb',
   fluxer: 'https://chat.cleanroommc.com/invite/Drcjodjt',
   x: 'https://x.com/CleanroomMC',
   refitbench: 'https://github.com/RefitBench',
@@ -42,7 +42,7 @@ export const site = {
     {
       title: 'Community',
       links: [
-        { label: 'Discord', href: 'https://discord.gg/mAQh8xqvk' },
+        { label: 'Discord', href: 'https://discord.gg/XTTwqQd4tb' },
         { label: 'X', href: 'https://x.com/CleanroomMC' },
         { label: 'RefitBench', href: 'https://github.com/RefitBench' },
         { label: 'Contribute', href: 'https://github.com/CleanroomMC' },
