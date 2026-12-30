@@ -32,7 +32,7 @@ export default defineConfig({
 			},
 
 			social: [
-				{ icon: 'discord', label: 'Discord', href: 'https://discord.gg/mAQh8xqvk' },
+				{ icon: 'discord', label: 'Discord', href: 'https://discord.gg/XTTwqQd4tb' },
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/CleanroomMC' },
 				{ icon: 'seti:java', label: 'Cleanroom Maven', href: 'https://repo.cleanroommc.com' },
 				{ icon: 'download', label: 'Download', href: 'https://download.cleanroommc.com' },

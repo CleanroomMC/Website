@@ -86,7 +86,7 @@ Old and new 1.12.2 mods made with MCreator are highly not recommended for use no
 Mods that were created entirely using generated code from AI (rather than as a learning tool) are also highly not recommended, the mod's code will be highly varied in quality (often poor), it can also be either prone to crashes or downright placebos, especially if it is a performance related mod.
 
 :::note[Note]
-If you're new to mod creation and want to start making a mod, we highly recommend creating the mod from scratch instead to avoid complications with learning.<br>You can join our [discord server](https://discord.gg/mAQh8xqvk) to receive support when starting your modding journey. 
+If you're new to mod creation and want to start making a mod, we highly recommend creating the mod from scratch instead to avoid complications with learning.<br>You can join our [discord server](https://discord.gg/XTTwqQd4tb) to receive support when starting your modding journey. 
 :::
 
 ## Superseded mods
