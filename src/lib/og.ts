@@ -198,14 +198,14 @@ export async function renderOgImage(c: OgCard): Promise<Buffer> {
 }
 
 const SECTION: Record<string, [string, string]> = {
-	wiki: ['General', '通用'],
+	wiki: ['Wiki', '通用'],
 	'groovy-script': ['GroovyScript', 'GroovyScript'],
 	renderbook: ['RenderBook', 'RenderBook'],
 	'curse-maven': ['CurseMaven', 'CurseMaven'],
 	sponsors: ['Sponsors', '赞助者'],
 	articles: ['Articles', '文章'],
 	'end-user-guide': ['End User Guide', '用户指南'],
-	'cleanroom-mod-development': ['Cleanroom Mod Development', 'Cleanroom 模组开发'],
+	'cleanroom-mod-development': ['Cleanroom for Developers', 'Cleanroom 模组开发'],
 	'forge-mod-development': ['Forge Mod Development', 'Forge 模组开发'],
 	modularui: ['ModularUI', 'ModularUI'],
 	proposal: ['Proposal', '提案'],

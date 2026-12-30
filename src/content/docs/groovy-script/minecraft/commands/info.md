@@ -49,7 +49,7 @@ Runs the info operation on the first valid type from Hand, Looking, or Self type
 
 Runs the info operation on the ItemStack in your hand.
 
-Particularly useful for getting the [`EntityEntry`](../vanilla_object_mappers.md#entity) or [`IBlockState`](../vanilla_object_mappers.md#blockstate)
+Particularly useful for getting the [`EntityEntry`](/groovy-script/minecraft/vanilla_object_mappers/#entity) or [`IBlockState`](/groovy-script/minecraft/vanilla_object_mappers/#blockstate)
 Object Mappers.
 
 ### Looking
@@ -60,7 +60,7 @@ Runs the info operation on the Entity or Block you are looking at, prioritizing 
 
 Target must be in range to be detected.
 
-Particularly useful for getting the [`EntityEntry`](../vanilla_object_mappers.md#entity) or [`IBlockState`](../vanilla_object_mappers.md#blockstate)
+Particularly useful for getting the [`EntityEntry`](/groovy-script/minecraft/vanilla_object_mappers/#entity) or [`IBlockState`](/groovy-script/minecraft/vanilla_object_mappers/#blockstate)
 Object Mappers.
 
 ### Self
@@ -69,26 +69,26 @@ Object Mappers.
 
 Runs the info operation on the player entity executing the command.
 
-Particularly useful for getting the [`Dimension`](../vanilla_object_mappers.md#dimension), [`Biome`](../vanilla_object_mappers.md#biome),
-or [`Potion`](../vanilla_object_mappers.md#potion) Object Mappers.
+Particularly useful for getting the [`Dimension`](/groovy-script/minecraft/vanilla_object_mappers/#dimension), [`Biome`](/groovy-script/minecraft/vanilla_object_mappers/#biome),
+or [`Potion`](/groovy-script/minecraft/vanilla_object_mappers/#potion) Object Mappers.
 
 ## Vanilla Info Parsers
 
-- [`biome`](../vanilla_object_mappers.md#biome): Biome the the target is in.
-- [`block`](../vanilla_object_mappers.md#block): Block being targeted or representing the held item.
-- [`blockstate`](../vanilla_object_mappers.md#blockstate): IBlockState being looked at or representing the held item.
-- [`creativetab`](../vanilla_object_mappers.md#creativetab): Creative Tab the targeted ItemStack is contained by, if any.
-- [`dimension`](../vanilla_object_mappers.md#dimension): Dimension type the player is in.
-- [`enchantment`](../vanilla_object_mappers.md#enchantment): Enchantments on the held ItemStack.
-- [`entity`](../vanilla_object_mappers.md#entity): Entity being looked at.
-- [`fluid`](../vanilla_object_mappers.md#liquid-and-fluid): Fluid being looked at in world or being contained in the item being held.
-- [`item`](../vanilla_object_mappers.md#itemstack): ItemStack in the player's main hand, offhand, or representing the block being looked at.
-- [`nbt`](../vanilla_object_mappers.md#nbt): NBT data of target, trimmed if it gets too long.
-- [`oredict`](../vanilla_object_mappers.md#ore): Ore Dictionary values the held ItemStack is part of.
+- [`biome`](/groovy-script/minecraft/vanilla_object_mappers/#biome): Biome the the target is in.
+- [`block`](/groovy-script/minecraft/vanilla_object_mappers/#block): Block being targeted or representing the held item.
+- [`blockstate`](/groovy-script/minecraft/vanilla_object_mappers/#blockstate): IBlockState being looked at or representing the held item.
+- [`creativetab`](/groovy-script/minecraft/vanilla_object_mappers/#creativetab): Creative Tab the targeted ItemStack is contained by, if any.
+- [`dimension`](/groovy-script/minecraft/vanilla_object_mappers/#dimension): Dimension type the player is in.
+- [`enchantment`](/groovy-script/minecraft/vanilla_object_mappers/#enchantment): Enchantments on the held ItemStack.
+- [`entity`](/groovy-script/minecraft/vanilla_object_mappers/#entity): Entity being looked at.
+- [`fluid`](/groovy-script/minecraft/vanilla_object_mappers/#liquid-and-fluid): Fluid being looked at in world or being contained in the item being held.
+- [`item`](/groovy-script/minecraft/vanilla_object_mappers/#itemstack): ItemStack in the player's main hand, offhand, or representing the block being looked at.
+- [`nbt`](/groovy-script/minecraft/vanilla_object_mappers/#nbt): NBT data of target, trimmed if it gets too long.
+- [`oredict`](/groovy-script/minecraft/vanilla_object_mappers/#ore): Ore Dictionary values the held ItemStack is part of.
 - `potioneffect`: Potion Effects for the held item, active potion effects for the entity being looked at, or active potion effects on the player.
 - `translation`: Translation key for the target.
-- [`villagercareer`](../vanilla_object_mappers.md#career): The Villager Career of the villager being targeted.
-- [`villagerprofession`](../vanilla_object_mappers.md#profession): The Villager Profession of the villager being targeted.
+- [`villagercareer`](/groovy-script/minecraft/vanilla_object_mappers/#career): The Villager Career of the villager being targeted.
+- [`villagerprofession`](/groovy-script/minecraft/vanilla_object_mappers/#profession): The Villager Profession of the villager being targeted.
 
 ## Creating Info Parsers
 

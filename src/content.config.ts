@@ -1,7 +1,8 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { docsSchema } from '@astrojs/starlight/schema';
+import { i18nLoader } from '@astrojs/starlight/loaders';
+import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 import { zhEnabled } from './data/flags.mjs';
 import { contributors, findContributor } from './data/contributors';
 
@@ -14,6 +15,7 @@ const articleAuthor = z.union([
 ]);
 
 export const collections = {
+  i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
   docs: defineCollection({
     loader: glob({ pattern: ['**/[^_]*.{md,mdx}', ...(zhEnabled ? [] : ['!zh/**'])], base: './src/content/docs' }),
     schema: docsSchema({

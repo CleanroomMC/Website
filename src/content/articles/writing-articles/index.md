@@ -48,13 +48,13 @@ draft: false
 
 Put images in the article's folder and link to them with `./`. To add a caption, write it in quotes after the path:
 
-```md
+```text
 ![The mod list with 200 mods and a search bar](./mod-list-screen.png "The new mod list screen in 0.6")
 ```
 
 To show images side by side, put them on consecutive lines. Each one can have its own caption:
 
-```md
+```text
 ![The old mod list](./before.png "Before")
 ![The new mod list](./after.png "After")
 ```

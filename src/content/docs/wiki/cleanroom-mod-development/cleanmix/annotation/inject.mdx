@@ -1,0 +1,160 @@
+---
+title: "@Inject"
+description: "CleanMix 0.12.0 for Minecraft 1.12.2. @Inject inserts a call to your handler at one or more points in a target method."
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+`@Inject` inserts a call to your handler at one or more points in a target method. The original code stays as it is.
+
+:::tip[Prefer MixinExtras for targeted changes]
+Keep `@Inject` for callbacks and early exits. To adjust a method's result, use MixinExtras' [`@ModifyReturnValue`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/modify-return-value/). To skip a single `void` call or field write, use [`@WrapWithCondition`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/wrap-with-condition/).
+:::
+
+```java title="Target.java"
+public class Target {
+
+    public void tick() {
+        this.update();
+    }
+
+}
+```
+
+```java title="TargetMixin.java"
+@Mixin(Target.class)
+abstract class TargetMixin {
+
+    @Inject(method = "tick", at = @At("HEAD"))
+    private void onTick(CallbackInfo ci) {
+        ExampleMod.onTargetTick();
+    }
+
+}
+```
+
+```java title="Result" ins={2}
+public void tick() {
+    this.onTick(new CallbackInfo("tick", false));
+    this.update();
+}
+```
+
+## Choosing an injector
+
+| Change | Better injector |
+|---|---|
+| A value going into a call | [`@ModifyArg`](/wiki/cleanroom-mod-development/cleanmix/annotation/modify-arg/) |
+| A value coming out of an expression | [`@ModifyExpressionValue`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/modify-expression-value/) |
+| A method's return value | [`@ModifyReturnValue`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/modify-return-value/) |
+| Whether a `void` call or field write happens | [`@WrapWithCondition`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/wrap-with-condition/) |
+
+## Handler
+
+```java
+@Inject(method = "setPower", at = @At("HEAD"))
+private void onSetPower(int power, CallbackInfo ci) {
+    ExampleMod.onPower(power);
+}
+```
+
+- Returns `void`.
+- Takes `CallbackInfo`, or `CallbackInfoReturnable<R>` when the target returns a value. See [`CallbackInfo`](/wiki/cleanroom-mod-development/cleanmix/callback-info/).
+- May take the target's arguments first, in order.
+- A `static` handler may inject into an instance method. The reverse isn't allowed.
+
+## Cancelling
+
+<Tabs>
+  <TabItem label="@ModifyReturnValue (Recommended)">
+
+```java
+@ModifyReturnValue(method = "isAllowed", at = @At("RETURN"))
+private boolean denyWhenLocked(boolean original) {
+    return original && !ExampleMod.isLocked();
+}
+```
+
+  </TabItem>
+  <TabItem label="@Inject">
+
+```java
+@Inject(method = "isAllowed", at = @At("HEAD"), cancellable = true)
+private void denyWhenLocked(CallbackInfoReturnable<Boolean> cir) {
+    if (ExampleMod.isLocked()) {
+        cir.setReturnValue(false);
+    }
+}
+```
+
+  </TabItem>
+</Tabs>
+
+:::tip
+Both versions deny access when locked. The `HEAD` callback skips the method body in that case. Use [`@ModifyReturnValue`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/modify-return-value/) when the method should still run and only its result needs to change.
+:::
+
+## Capturing locals
+
+In [the `spawnThing(int x, int y)` example](/wiki/cleanroom-mod-development/cleanmix/local-capture/), the first two integers are arguments. The third is `distance`, so its zero-based ordinal is `2`.
+
+<Tabs>
+  <TabItem label="@Inject with @Local (Recommended)">
+
+```java
+@Inject(method = "spawnThing", at = @At("TAIL"))
+private void logDistance(CallbackInfo ci, @Local(ordinal = 2) int distance) {
+    LOGGER.info("Distance was {}", distance);
+}
+```
+
+  </TabItem>
+  <TabItem label="@Inject with locals">
+
+```java wrap
+@Inject(method = "spawnThing", at = @At("TAIL"), locals = LocalCapture.CAPTURE_FAILHARD)
+private void logDistance(int x, int y, CallbackInfo ci, int distance) {
+    LOGGER.info("Distance was {}", distance);
+}
+```
+
+  </TabItem>
+</Tabs>
+
+[`@Local`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/local/) is the preferred MixinExtras option for capturing locals. The `locals` route is described in [`LocalCapture`](/wiki/cleanroom-mod-development/cleanmix/local-capture/).
+
+## Several targets
+
+```java
+@Inject(method = { "tickA(I)V", "tickB()V" }, at = @At("HEAD"), require = 2)
+private void onTick(CallbackInfo ci) {
+    ExampleMod.onTick();
+}
+```
+
+Omit the arguments when the targets have different signatures. Here each method has one entry point, so `require = 2` catches a missing method. Use separate handlers if you need `tickA`'s argument. See [`@Surrogate`](/wiki/cleanroom-mod-development/cleanmix/annotation/surrogate/) for a single method whose signature varies across releases.
+
+## Arguments
+
+| Argument | Type | Default | Purpose |
+|---|---|---|---|
+| `method` | `String[]` | `{}` | [Target selectors](/wiki/cleanroom-mod-development/cleanmix/target-selectors/) for the methods to inject into |
+| `target` | `Desc[]` | `{}` | [`@Desc`](/wiki/cleanroom-mod-development/cleanmix/annotation/desc/) alternative to `method` |
+| `at` | `At[]` | required | Where to inject, see [`@At`](/wiki/cleanroom-mod-development/cleanmix/annotation/at/) |
+| `slice` | `Slice[]` | `{}` | [`@Slice`](/wiki/cleanroom-mod-development/cleanmix/annotation/slice/)s that narrow `at` |
+| `id` | `String` | `""` | Returned by `CallbackInfo.getId()`. Defaults to the target method's name |
+| `cancellable` | `boolean` | `false` | Allows `cancel()` and `setReturnValue()` |
+| `locals` | `LocalCapture` | `NO_CAPTURE` | See [`LocalCapture`](/wiki/cleanroom-mod-development/cleanmix/local-capture/) |
+
+### Common injector arguments
+
+Every CleanMix injector also takes these.
+
+| Argument | Type | Default | Purpose |
+|---|---|---|---|
+| `remap` | `boolean` | `true` | Set `false` when the target isn't obfuscated, such as another mod's method |
+| `require` | `int` | `-1` | Fewest successful injections, or an error. `-1` uses the config's `defaultRequire` |
+| `expect` | `int` | `1` | Like `require`, checked only with `-Dmixin.debug.countInjections=true` |
+| `allow` | `int` | `-1` | Most successful injections allowed. `-1` means no limit |
+| `constraints` | `String` | `""` | Conditions the environment must meet for the injector to apply |
+| `order` | `int` | `1000` | When the injector applies, see [Injector Order](/wiki/cleanroom-mod-development/cleanmix/injector-order/) |

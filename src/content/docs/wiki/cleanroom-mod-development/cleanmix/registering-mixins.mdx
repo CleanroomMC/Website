@@ -1,0 +1,79 @@
+---
+title: "Registering Your Mixins"
+description: "CleanMix 0.12.0 for Minecraft 1.12.2. CleanMix reads your jar's META-INF/MANIFEST.MF before the game loads."
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+CleanMix reads your jar's `META-INF/MANIFEST.MF` before the game loads. Name your [mixin config](/wiki/cleanroom-mod-development/cleanmix/mixin-config/) there and it loads.
+
+Cleanroom loads CleanMix automatically.
+
+## Manifest
+
+```txt title="MANIFEST.MF"
+MixinConfigs: mixins.examplemod.json,mixins.examplemod.compat.json
+```
+
+<Tabs>
+  <TabItem label="build.gradle">
+
+```groovy
+jar {
+    manifest {
+        attributes("MixinConfigs": "mixins.examplemod.json")
+    }
+}
+```
+
+  </TabItem>
+  <TabItem label="build.gradle.kts">
+
+```kotlin
+tasks.jar {
+    manifest {
+        attributes("MixinConfigs" to "mixins.examplemod.json")
+    }
+}
+```
+
+  </TabItem>
+</Tabs>
+
+| Attribute | Value |
+|---|---|
+| `MixinConfigs` | Comma-separated config paths, relative to the jar root |
+| `MixinConnector` | A class implementing `IMixinConnector`, see below |
+
+## Registering in code
+
+`IMixinConnector` registers configs from code, for example only when another mod is present.
+
+```java title="ExampleMixinConnector.java" wrap
+public class ExampleMixinConnector implements IMixinConnector {
+
+    @Override
+    public void connect() {
+        Mixins.addConfiguration("mixins.examplemod.json");
+
+        if (ExampleMixinConnector.class.getResource("/com/othermod/OtherMod.class") != null) {
+            Mixins.addConfiguration("mixins.examplemod.compat.json");
+        }
+    }
+
+}
+```
+
+```txt title="MANIFEST.MF"
+MixinConnector: com.example.examplemod.ExampleMixinConnector
+```
+
+:::caution[Runs very early]
+`connect()` runs before the game and most mods load, like a coremod. Don't touch game classes or your mod's other classes from it.
+:::
+
+| `Mixins` method | Purpose |
+|---|---|
+| `addConfiguration(String)` | Registers one config |
+| `addConfigurations(String...)` | Registers several configs |
+| `getConfigs()` | Returns pending configs that have yet to be selected |

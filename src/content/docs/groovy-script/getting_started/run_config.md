@@ -72,7 +72,7 @@ It currently doesn't do anything special.
 ## `debug`
 
 If this is false all messages that logged to debug will not be logged.
-This setting is great for debugging, as it adds additional information to the [`groovy.log`](./groovy_log.md)
+This setting is great for debugging, as it adds additional information to the [`groovy.log`](/groovy-script/getting_started/groovy_log/)
 and logs the line numbers in errors.
 <br>
 This also controls if [keybindings](/groovy-script/minecraft/keybindings/) are bound by default.

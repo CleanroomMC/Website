@@ -3,7 +3,7 @@ title: Preparing Your Modpack
 seoTitle: "Prepare a 1.12.2 Modpack for Cleanroom"
 description: "Which 1.12.2 mods to remove, replace or add before moving a modpack to Cleanroom Loader, and the best performance and rendering mods."
 sidebar:
-  label: Preparing your modpack
+  label: Preparing your Modpack
 ---
 [//]: # (TODO: rework this page.)
 ## Overview

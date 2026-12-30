@@ -1,0 +1,71 @@
+---
+title: "@Overwrite"
+description: "CleanMix 0.12.0 for Minecraft 1.12.2. @Overwrite replaces a target method's whole body with yours."
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+`@Overwrite` replaces a target method's whole body with yours.
+
+:::tip[Prefer MixinExtras]
+Use MixinExtras' [`@WrapMethod`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/wrap-method/) to run code around the original method. If you only want to double the result, as in the example below, use [`@ModifyReturnValue`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/modify-return-value/) and return `original * 2`. This keeps the calculation and other mods' changes intact.
+:::
+
+```java title="Target.java"
+public int getValue() {
+    return 42;
+}
+```
+
+<Tabs>
+  <TabItem label="@ModifyReturnValue (Recommended)">
+
+```java
+@ModifyReturnValue(method = "getValue", at = @At("RETURN"))
+private int doubleValue(int original) {
+    return original * 2;
+}
+```
+
+  </TabItem>
+  <TabItem label="@Overwrite">
+
+```java
+/**
+ * @author ExampleMod
+ * @reason Values are doubled for balance
+ */
+@Overwrite
+public int getValue() {
+    return 84;
+}
+```
+
+  </TabItem>
+  <TabItem label="@WrapMethod">
+
+```java
+@WrapMethod(method = "getValue")
+private int doubleValue(Operation<Integer> original) {
+    return original.call() * 2;
+}
+```
+
+  </TabItem>
+</Tabs>
+
+All three return `84` here. If the target later returns `50`, the overwrite still returns `84`. Both MixinExtras handlers return `100`.
+
+A mixin method with the same signature replaces the target method even without `@Overwrite`. The annotation tells the annotation processor to remap the name, and documents the intent.
+
+:::tip
+Write `@author` and `@reason` in the Javadoc. Readers and some tools expect them.
+:::
+
+## Arguments
+
+| Argument | Type | Default | Purpose |
+|---|---|---|---|
+| `aliases` | `String[]` | `{}` | Other names to try, for synthetic methods or methods renamed by other transformers |
+| `remap` | `boolean` | `true` | Set `false` for methods that aren't obfuscated |
+| `constraints` | `String` | `""` | Conditions the environment must meet |

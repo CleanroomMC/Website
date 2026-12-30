@@ -1,0 +1,71 @@
+---
+title: "MixinExtras"
+description: "CleanMix 0.12.0 for Minecraft 1.12.2. MixinExtras adds injectors that chain."
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+[MixinExtras](https://github.com/LlamaLad7/MixinExtras) adds injectors that chain. When two mods wrap the same call, each can pass control to the next with `original.call(...)`. A wrapper that skips that call also skips the rest of the chain.
+
+Cleanroom bundles MixinExtras and starts it for you. You only need the annotations at compile time.
+
+:::danger[Don't bundle or start it yourself]
+Never shade MixinExtras into your jar, and never call `MixinExtrasBootstrap.init()`. A second copy conflicts with the one already running. Keep the runtime copy under the platform's control.
+:::
+
+<Tabs>
+  <TabItem label="@WrapOperation (Recommended)">
+
+```java wrap
+// Each wrapper can call the next one.
+@WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lcom/example/Target;compute()I"))
+private int compute(Target instance, Operation<Integer> original) {
+    return original.call(instance) * 2;
+}
+```
+
+  </TabItem>
+  <TabItem label="@Redirect">
+
+```java wrap
+// Two redirects compete for the same instruction.
+@Redirect(method = "tick", at = @At(value = "INVOKE", target = "Lcom/example/Target;compute()I"))
+private int compute(Target instance) {
+    return instance.compute() * 2;
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## Injectors
+
+| Annotation | Changes | Replaces |
+|---|---|---|
+| [`@WrapOperation`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/wrap-operation/) | Wraps a call, field access, `new`, `instanceof`, comparison, cast or array access | [`@Redirect`](/wiki/cleanroom-mod-development/cleanmix/annotation/redirect/) |
+| [`@WrapWithCondition`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/wrap-with-condition/) | Decides whether a `void` call or field write happens | [`@Redirect`](/wiki/cleanroom-mod-development/cleanmix/annotation/redirect/) |
+| [`@WrapMethod`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/wrap-method/) | Wraps a whole method | [`@Overwrite`](/wiki/cleanroom-mod-development/cleanmix/annotation/overwrite/) |
+| [`@ModifyExpressionValue`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/modify-expression-value/) | Adjusts the result of an expression | [`@Redirect`](/wiki/cleanroom-mod-development/cleanmix/annotation/redirect/), [`@ModifyConstant`](/wiki/cleanroom-mod-development/cleanmix/annotation/modify-constant/) |
+| [`@ModifyReceiver`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/modify-receiver/) | Swaps the object a call or field access runs on | [`@Redirect`](/wiki/cleanroom-mod-development/cleanmix/annotation/redirect/) |
+| [`@ModifyReturnValue`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/modify-return-value/) | Adjusts a return value | `cir.setReturnValue(...)` on [`@Inject`](/wiki/cleanroom-mod-development/cleanmix/annotation/inject/) |
+
+## Sugar
+
+These annotations add parameters to compatible handlers. Check the injector before combining them, especially with `@WrapMethod`.
+
+| Annotation | Gives you |
+|---|---|
+| [`@Local`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/local/) | A local variable, readable or writable |
+| [`@Share`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/share/) | A value shared between handlers for one call of the target |
+| [`@Cancellable`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/cancellable/) | A `CallbackInfo` that can cancel the target |
+
+## Expressions
+
+| Page | Covers |
+|---|---|
+| [Expressions](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/expressions/) | Matching code with Java-like strings |
+| [Expression Language](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/expression-language/) | The full syntax |
+
+:::note
+MixinExtras wrappers apply after every CleanMix injector. See [Injector Order](/wiki/cleanroom-mod-development/cleanmix/injector-order/).
+:::

@@ -20,9 +20,9 @@ or any other container of the given fluid. In other recipes, it might be convert
 
 There are a number of classes that implement `IIngredient`, but the primary ones are:
 
-- [`OreDictIngredient`](../vanilla_object_mappers.md#ore)
-- [`ItemStack`](../vanilla_object_mappers.md#itemstack)
-- [`FluidStack`](../vanilla_object_mappers.md#liquid-and-fluid)
+- [`OreDictIngredient`](/groovy-script/minecraft/vanilla_object_mappers/#ore)
+- [`ItemStack`](/groovy-script/minecraft/vanilla_object_mappers/#itemstack)
+- [`FluidStack`](/groovy-script/minecraft/vanilla_object_mappers/#liquid-and-fluid)
 - [`OrIngredient`](#combining), which contains multiple `IIngredient`s
 - Several other modded classes, including Mekanism's GasStack and a custom class to handle Thaumcraft Aspects.
 

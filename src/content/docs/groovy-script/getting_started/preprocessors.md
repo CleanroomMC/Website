@@ -5,7 +5,7 @@ title: Preprocessors
 Preprocessors are commented lines at the top of the file that are evaluated before the file is loaded.
 They must be placed before all other code, including `imports` and the `package` statement, if any.
 
-These are external to the [`runConfig.json`](./run_config.md) and work alongside it to determine what files run and when they run.
+These are external to the [`runConfig.json`](/groovy-script/getting_started/run_config/) and work alongside it to determine what files run and when they run.
 
 Currently, there are 6 preprocessors, which can be combined in any way.
 
@@ -44,7 +44,7 @@ println 'will never get run :('
 
 ## Debug Only
 
-Allows the script file to be run if and only if `debug` is set to true in [`runConfig.json`](./run_config.md#debug).
+Allows the script file to be run if and only if `debug` is set to true in [`runConfig.json`](/groovy-script/getting_started/run_config/#debug).
 
 :::note[Example]
 

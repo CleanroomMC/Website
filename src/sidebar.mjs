@@ -1,151 +1,403 @@
 export const wiki = [
   {
     "slug": "wiki",
-    "label": "Overview",
+    "label": "Index",
     "translations": {
       "zh-CN": "概述"
     }
   },
   {
-    "label": "End User Guide",
-    "translations": {
-      "zh-CN": "用户指南"
-    },
+    "label": "Cleanroom for Players",
     "collapsed": false,
     "items": [
       {
-        "slug": "wiki/end-user-guide/introduction",
-        "label": "Introduction",
+        "label": "End User Guide",
         "translations": {
-          "zh-CN": "引言"
-        }
-      },
-      {
-        "slug": "wiki/end-user-guide/preparing-your-modpack",
-        "label": "Preparing your modpack",
-        "translations": {
-          "zh-CN": "整合包迁移指南"
-        }
-      },
-      {
-        "label": "How To install",
-        "translations": {
-          "zh-CN": "安装教程"
+          "zh-CN": "用户指南"
         },
-        "collapsed": true,
+        "collapsed": false,
         "items": [
           {
-            "slug": "wiki/end-user-guide/installation/install-client",
-            "label": "Client",
+            "slug": "wiki/end-user-guide",
+            "label": "Index"
+          },
+          {
+            "slug": "wiki/end-user-guide/introduction",
+            "label": "Introduction",
             "translations": {
-              "zh-CN": "客户端"
+              "zh-CN": "引言"
             }
           },
           {
-            "slug": "wiki/end-user-guide/installation/install-server",
-            "label": "Server",
+            "label": "How to Install",
             "translations": {
-              "zh-CN": "服务端"
+              "zh-CN": "安装教程"
+            },
+            "collapsed": true,
+            "items": [
+              {
+                "slug": "wiki/end-user-guide/installation/install-client",
+                "label": "Client",
+                "translations": {
+                  "zh-CN": "客户端"
+                }
+              },
+              {
+                "slug": "wiki/end-user-guide/installation/install-server",
+                "label": "Server",
+                "translations": {
+                  "zh-CN": "服务端"
+                }
+              }
+            ]
+          },
+          {
+            "slug": "wiki/end-user-guide/preparing-your-modpack",
+            "label": "Preparing your Modpack",
+            "translations": {
+              "zh-CN": "整合包迁移指南"
             }
           },
           {
-            "slug": "wiki/end-user-guide/installation/install-android",
-            "label": "Android"
+            "slug": "wiki/end-user-guide/args",
+            "label": "JVM Arguments",
+            "translations": {
+              "zh-CN": "JVM 参数"
+            }
+          },
+          {
+            "slug": "wiki/end-user-guide/faq",
+            "label": "FAQ",
+            "translations": {
+              "zh-CN": "常见问题"
+            }
           }
         ]
       },
       {
-        "slug": "wiki/end-user-guide/args",
-        "label": "JVM Arguments",
+        "label": "Modpack Specific Guides",
         "translations": {
-          "zh-CN": "JVM 参数"
-        }
-      },
-      {
-        "slug": "wiki/end-user-guide/faq",
-        "label": "FAQ",
-        "translations": {
-          "zh-CN": "常见问题"
-        }
+          "zh-CN": "整合包专属指南"
+        },
+        "collapsed": true,
+        "items": [
+          {
+            "autogenerate": {
+              "directory": "wiki/modpack-specific"
+            }
+          }
+        ]
       }
     ]
   },
   {
-    "label": "Modpack Specific Instructions",
-    "translations": {
-      "zh-CN": "整合包专属指南"
-    },
-    "collapsed": true,
-    "items": [{ "autogenerate": { "directory": "wiki/modpack-specific" } }]
-  },
-  {
-    "label": "Cleanroom Mod Development",
+    "label": "Cleanroom for Developers",
     "translations": {
       "zh-CN": "Cleanroom 模组开发"
     },
     "collapsed": false,
     "items": [
       {
-        "slug": "wiki/cleanroom-mod-development/porting",
-        "label": "Porting Your Mod to Cleanroom"
-      }
-    ]
-  },
-  {
-    "label": "Forge Mod Development",
-    "translations": {
-      "zh-CN": "Forge 模组开发"
-    },
-    "collapsed": true,
-    "items": [
+        "slug": "wiki/cleanroom-mod-development",
+        "label": "Index"
+      },
       {
-        "label": "Mixin",
+        "label": "CleanMix",
         "collapsed": true,
         "items": [
           {
-            "slug": "wiki/forge-mod-development/mixin/preface",
-            "label": "Preface",
-            "translations": {
-              "zh-CN": "前言"
-            }
+            "slug": "wiki/cleanroom-mod-development/cleanmix",
+            "label": "Mixins in CleanMix 0.12.0"
           },
           {
-            "slug": "wiki/forge-mod-development/mixin/mixinbooter",
-            "label": "Mixin Booter"
-          },
-          {
-            "label": "Annotation",
-            "translations": {
-              "zh-CN": "注解"
-            },
+            "label": "Getting Started",
             "collapsed": true,
             "items": [
               {
-                "slug": "wiki/forge-mod-development/mixin/annotation/shadow",
-                "label": "Shadow"
+                "slug": "wiki/cleanroom-mod-development/cleanmix/mixin-config",
+                "label": "Mixin Config"
+              },
+              {
+                "slug": "wiki/cleanroom-mod-development/cleanmix/registering-mixins",
+                "label": "Registering Your Mixins"
+              },
+              {
+                "slug": "wiki/cleanroom-mod-development/cleanmix/conventions",
+                "label": "Conventions"
+              },
+              {
+                "slug": "wiki/cleanroom-mod-development/cleanmix/debugging",
+                "label": "Debugging"
+              },
+              {
+                "slug": "wiki/cleanroom-mod-development/cleanmix/glossary",
+                "label": "Glossary"
               }
             ]
           },
           {
-            "label": "Environment",
-            "translations": {
-              "zh-CN": "环境"
-            },
+            "label": "Writing Mixins",
             "collapsed": true,
             "items": [
               {
-                "slug": "wiki/forge-mod-development/mixin/environment/registration",
-                "label": "Registration",
-                "translations": {
-                  "zh-CN": "注册"
-                }
+                "slug": "wiki/cleanroom-mod-development/cleanmix/target-selectors",
+                "label": "Target Selectors"
               },
               {
-                "slug": "wiki/forge-mod-development/mixin/environment/configuration",
-                "label": "Configuration",
-                "translations": {
-                  "zh-CN": "配置"
-                }
+                "slug": "wiki/cleanroom-mod-development/cleanmix/callback-info",
+                "label": "CallbackInfo"
+              },
+              {
+                "slug": "wiki/cleanroom-mod-development/cleanmix/args",
+                "label": "Args"
+              },
+              {
+                "slug": "wiki/cleanroom-mod-development/cleanmix/local-capture",
+                "label": "LocalCapture"
+              },
+              {
+                "slug": "wiki/cleanroom-mod-development/cleanmix/overriding-parent-methods",
+                "label": "Overriding Inherited Methods"
+              },
+              {
+                "slug": "wiki/cleanroom-mod-development/cleanmix/enum-extensions",
+                "label": "Enum Extensions"
+              },
+              {
+                "slug": "wiki/cleanroom-mod-development/cleanmix/config-plugin",
+                "label": "Config Plugin"
+              },
+              {
+                "slug": "wiki/cleanroom-mod-development/cleanmix/mixin-edits",
+                "label": "Editing Foreign Mixins"
+              }
+            ]
+          },
+          {
+            "label": "Annotations",
+            "collapsed": true,
+            "items": [
+              {
+                "slug": "wiki/cleanroom-mod-development/cleanmix/annotation",
+                "label": "Index"
+              },
+              {
+                "label": "Mixin Classes",
+                "collapsed": true,
+                "items": [
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/mixin",
+                    "label": "@Mixin"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/pseudo",
+                    "label": "@Pseudo"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/debug",
+                    "label": "@Debug"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/implements",
+                    "label": "@Implements"
+                  }
+                ]
+              },
+              {
+                "label": "Members",
+                "collapsed": true,
+                "items": [
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/shadow",
+                    "label": "@Shadow"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/overwrite",
+                    "label": "@Overwrite"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/unique",
+                    "label": "@Unique"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/final",
+                    "label": "@Final"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/mutable",
+                    "label": "@Mutable"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/intrinsic",
+                    "label": "@Intrinsic"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/soft-override",
+                    "label": "@SoftOverride"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/dynamic",
+                    "label": "@Dynamic"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/accessor",
+                    "label": "@Accessor"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/invoker",
+                    "label": "@Invoker"
+                  }
+                ]
+              },
+              {
+                "label": "Injectors",
+                "collapsed": true,
+                "items": [
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/inject",
+                    "label": "@Inject"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/redirect",
+                    "label": "@Redirect"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/modify-arg",
+                    "label": "@ModifyArg"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/modify-args",
+                    "label": "@ModifyArgs"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/modify-constant",
+                    "label": "@ModifyConstant"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/modify-variable",
+                    "label": "@ModifyVariable"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/break",
+                    "label": "@Break"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/continue",
+                    "label": "@Continue"
+                  }
+                ]
+              },
+              {
+                "label": "Injector Helpers",
+                "collapsed": true,
+                "items": [
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/at",
+                    "label": "@At"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/slice",
+                    "label": "@Slice"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/desc",
+                    "label": "@Desc"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/coerce",
+                    "label": "@Coerce"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/group",
+                    "label": "@Group"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/surrogate",
+                    "label": "@Surrogate"
+                  }
+                ]
+              },
+              {
+                "label": "CleanMix",
+                "collapsed": true,
+                "items": [
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/compatibility",
+                    "label": "@Compatibility"
+                  }
+                ]
+              },
+              {
+                "label": "MixinExtras",
+                "collapsed": true,
+                "items": [
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras",
+                    "label": "Index"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/wrap-operation",
+                    "label": "@WrapOperation"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/wrap-with-condition",
+                    "label": "@WrapWithCondition"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/wrap-method",
+                    "label": "@WrapMethod"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/modify-expression-value",
+                    "label": "@ModifyExpressionValue"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/modify-receiver",
+                    "label": "@ModifyReceiver"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/modify-return-value",
+                    "label": "@ModifyReturnValue"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/local",
+                    "label": "@Local"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/share",
+                    "label": "@Share"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/cancellable",
+                    "label": "@Cancellable"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/expressions",
+                    "label": "@Expression / @Definition"
+                  },
+                  {
+                    "slug": "wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/expression-language",
+                    "label": "Expression Language"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Technical reference",
+            "collapsed": true,
+            "items": [
+              {
+                "slug": "wiki/cleanroom-mod-development/cleanmix/injector-order",
+                "label": "Injector Order"
+              },
+              {
+                "slug": "wiki/cleanroom-mod-development/cleanmix/mixin-environment",
+                "label": "MixinEnvironment"
+              },
+              {
+                "slug": "wiki/cleanroom-mod-development/cleanmix/platform-integration",
+                "label": "Platform Integration"
               }
             ]
           }
@@ -159,168 +411,52 @@ export const wiki = [
         "collapsed": true,
         "items": [
           {
-            "slug": "wiki/forge-mod-development/render/colouring-blocks-and-items",
+            "slug": "wiki/cleanroom-mod-development/render/colouring-blocks-and-items",
             "label": "Colouring Blocks and Items",
             "translations": {
               "zh-CN": "为方块与物品上色"
             }
           },
           {
-            "slug": "wiki/forge-mod-development/render/render-documentation",
+            "slug": "wiki/cleanroom-mod-development/render/render-documentation",
             "label": "Render Documentation"
           }
         ]
       },
       {
-        "slug": "wiki/forge-mod-development/behaviour",
+        "slug": "wiki/cleanroom-mod-development/behaviour",
         "label": "Behaviour",
         "translations": {
           "zh-CN": "行为"
         }
       },
       {
-        "slug": "wiki/forge-mod-development/debugging",
+        "slug": "wiki/cleanroom-mod-development/debugging",
         "label": "Debugging",
         "translations": {
           "zh-CN": "调试"
         }
       },
       {
-        "slug": "wiki/forge-mod-development/event",
+        "slug": "wiki/cleanroom-mod-development/event",
         "label": "Event",
         "translations": {
           "zh-CN": "事件"
         }
       },
       {
-        "slug": "wiki/forge-mod-development/game-object",
+        "slug": "wiki/cleanroom-mod-development/game-object",
         "label": "Game Object",
         "translations": {
           "zh-CN": "游戏对象"
         }
       },
       {
-        "slug": "wiki/forge-mod-development/sidedness",
+        "slug": "wiki/cleanroom-mod-development/sidedness",
         "label": "Sidedness",
         "translations": {
           "zh-CN": "游戏端"
         }
-      }
-    ]
-  },
-  {
-    "label": "ModularUI",
-    "collapsed": true,
-    "items": [
-      {
-        "slug": "wiki/modularui/introduction",
-        "label": "Introduction",
-        "translations": {
-          "zh-CN": "引言"
-        }
-      },
-      {
-        "slug": "wiki/modularui/getting-started",
-        "label": "Getting started",
-        "translations": {
-          "zh-CN": "第一步"
-        }
-      },
-      {
-        "slug": "wiki/modularui/framework",
-        "label": "Framework",
-        "translations": {
-          "zh-CN": "框架"
-        }
-      },
-      {
-        "slug": "wiki/modularui/client-gui-tutorial",
-        "label": "Client GUI Tutorial",
-        "translations": {
-          "zh-CN": "客户端 GUI 教程"
-        }
-      },
-      {
-        "slug": "wiki/modularui/synced-gui-tutorial",
-        "label": "Synced GUI Tutorial",
-        "translations": {
-          "zh-CN": "同步 GUI 教程"
-        }
-      },
-      {
-        "slug": "wiki/modularui/sizing-and-positioning",
-        "label": "Sizing and Positioning",
-        "translations": {
-          "zh-CN": "大小与位置"
-        }
-      },
-      {
-        "slug": "wiki/modularui/advanced-features",
-        "label": "Advanced GUI Features"
-      },
-      {
-        "slug": "wiki/modularui/themes",
-        "label": "Themes",
-        "translations": {
-          "zh-CN": "主题"
-        }
-      },
-      {
-        "label": "Json",
-        "collapsed": true,
-        "items": [
-          {
-            "slug": "wiki/modularui/json/alignment",
-            "label": "Alignment",
-            "translations": {
-              "zh-CN": "对齐"
-            }
-          },
-          {
-            "slug": "wiki/modularui/json/color",
-            "label": "Color",
-            "translations": {
-              "zh-CN": "颜色"
-            }
-          },
-          {
-            "slug": "wiki/modularui/json/drawable",
-            "label": "Drawable"
-          },
-          {
-            "slug": "wiki/modularui/json/theme",
-            "label": "Theme",
-            "translations": {
-              "zh-CN": "主题"
-            }
-          },
-          {
-            "slug": "wiki/modularui/json/theme_ref",
-            "label": "Widget Theme Reference"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "label": "Proposal",
-    "translations": {
-      "zh-CN": "提议"
-    },
-    "collapsed": false,
-    "items": [
-      {
-        "label": "Standard",
-        "translations": {
-          "zh-CN": "标准"
-        },
-        "collapsed": false,
-        "items": [
-          {
-            "slug": "wiki/proposal/standard/mtms",
-            "label": "MTMS"
-          }
-        ]
       }
     ]
   }
@@ -3824,6 +3960,106 @@ export const groovyScript = [
   }
 ];
 
+const modDocs = [
+  { label: 'GroovyScript', collapsed: true, items: groovyScript },
+  {
+    "label": "ModularUI",
+    "collapsed": true,
+    "items": [
+      {
+        "slug": "wiki/modularui/introduction",
+        "label": "Introduction",
+        "translations": {
+          "zh-CN": "引言"
+        }
+      },
+      {
+        "slug": "wiki/modularui/getting-started",
+        "label": "Getting Started",
+        "translations": {
+          "zh-CN": "第一步"
+        }
+      },
+      {
+        "slug": "wiki/modularui/framework",
+        "label": "Framework",
+        "translations": {
+          "zh-CN": "框架"
+        }
+      },
+      {
+        "slug": "wiki/modularui/client-gui-tutorial",
+        "label": "Client GUI Tutorial",
+        "translations": {
+          "zh-CN": "客户端 GUI 教程"
+        }
+      },
+      {
+        "slug": "wiki/modularui/synced-gui-tutorial",
+        "label": "Synced GUI Tutorial",
+        "translations": {
+          "zh-CN": "同步 GUI 教程"
+        }
+      },
+      {
+        "slug": "wiki/modularui/sizing-and-positioning",
+        "label": "Sizing and Positioning",
+        "translations": {
+          "zh-CN": "大小与位置"
+        }
+      },
+      {
+        "slug": "wiki/modularui/advanced-features",
+        "label": "Advanced GUI Features"
+      },
+      {
+        "slug": "wiki/modularui/themes",
+        "label": "Themes",
+        "translations": {
+          "zh-CN": "主题"
+        }
+      },
+      {
+        "label": "Json",
+        "collapsed": true,
+        "items": [
+          {
+            "slug": "wiki/modularui/json/alignment",
+            "label": "Alignment",
+            "translations": {
+              "zh-CN": "对齐"
+            }
+          },
+          {
+            "slug": "wiki/modularui/json/color",
+            "label": "Color",
+            "translations": {
+              "zh-CN": "颜色"
+            }
+          },
+          {
+            "slug": "wiki/modularui/json/drawable",
+            "label": "Drawable"
+          },
+          {
+            "slug": "wiki/modularui/json/theme",
+            "label": "Theme",
+            "translations": {
+              "zh-CN": "主题"
+            }
+          },
+          {
+            "slug": "wiki/modularui/json/theme_ref",
+            "label": "Widget Theme Reference"
+          }
+        ]
+      }
+    ]
+  }
+];
+
+wiki.push({ label: 'Mod Specific Documentation', collapsed: false, items: modDocs });
+
 export const renderbook = [
   {
     "slug": "renderbook",
@@ -4025,8 +4261,7 @@ export const renderbook = [
 ];
 
 export const sidebar = [
-  { label: 'General', translations: { 'zh-CN': '通用' }, items: wiki },
-  { label: 'GroovyScript', collapsed: true, items: groovyScript },
+  { label: 'Wiki', translations: { 'zh-CN': '通用' }, items: wiki },
   { label: 'RenderBook', collapsed: true, items: renderbook },
   { slug: 'curse-maven', label: 'CurseMaven' },
 ];

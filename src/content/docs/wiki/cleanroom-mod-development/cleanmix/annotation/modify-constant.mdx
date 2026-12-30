@@ -1,0 +1,127 @@
+---
+title: "@ModifyConstant"
+description: "CleanMix 0.12.0 for Minecraft 1.12.2. @ModifyConstant changes a literal in the target method, such as a magic number or a string."
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+`@ModifyConstant` changes a literal in the target method, such as a magic number or a string.
+
+:::tip[Prefer MixinExtras]
+Use MixinExtras' [`@ModifyExpressionValue`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/modify-expression-value/) with `@At(value = "CONSTANT", args = "intValue=64")` to change the stack size below. Each handler receives the previous handler's result. Two `@ModifyConstant` handlers can conflict over the same literal.
+:::
+
+```java title="Target.java"
+public int getMaxStackSize() {
+    return 64;
+}
+```
+
+<Tabs>
+  <TabItem label="@ModifyExpressionValue (Recommended)">
+
+```java wrap
+@ModifyExpressionValue(method = "getMaxStackSize", at = @At(value = "CONSTANT", args = "intValue=64"))
+private int biggerStacks(int original) {
+    return original * 2;
+}
+```
+
+  </TabItem>
+  <TabItem label="@ModifyConstant">
+
+```java
+@ModifyConstant(method = "getMaxStackSize", constant = @Constant(intValue = 64))
+private int biggerStacks(int original) {
+    return original * 2;
+}
+```
+
+  </TabItem>
+</Tabs>
+
+```java title="Result" {2}
+public int getMaxStackSize() {
+    return this.biggerStacks(64);
+}
+```
+
+The handler takes the constant and returns its replacement. It may also take the target method's arguments.
+
+## `@Constant`
+
+| Argument | Type | Matches |
+|---|---|---|
+| `intValue` | `int` | An `int`, `byte`, `short` or `char` literal |
+| `floatValue` | `float` | A `float` literal |
+| `longValue` | `long` | A `long` literal |
+| `doubleValue` | `double` | A `double` literal |
+| `stringValue` | `String` | A string literal |
+| `classValue` | `Class` | A class literal |
+| `nullValue` | `boolean` | `null` |
+| `ordinal` | `int` | Which match to use, `-1` for all |
+| `slice` | `String` | `id` of the [`@Slice`](/wiki/cleanroom-mod-development/cleanmix/annotation/slice/) to search |
+| `expandZeroConditions` | `Condition[]` | Comparisons against an implicit zero, see below |
+| `log` | `boolean` | Logs how the constant was matched |
+
+Leaving out `constant` matches every literal of the handler's type.
+
+## Implicit zero
+
+javac compiles `x >= 0` without a literal `0`. `expandZeroConditions` makes those comparisons match as if the zero were there.
+
+```java title="Target.java"
+public boolean isValid(int value) {
+    return value >= 0;
+}
+```
+
+<Tabs>
+  <TabItem label="@WrapOperation (Recommended)">
+
+```java
+@Expression("? >= 0")
+@WrapOperation(method = "isValid", at = @At("MIXINEXTRAS:EXPRESSION"))
+private boolean lowerBound(int value, int zero, Operation<Boolean> original) {
+    return original.call(value, -10);
+}
+```
+
+  </TabItem>
+  <TabItem label="@ModifyConstant">
+
+```java wrap
+@ModifyConstant(method = "isValid",
+                constant = @Constant(expandZeroConditions = Constant.Condition.GREATER_THAN_OR_EQUAL_TO_ZERO))
+private int lowerBound(int zero) {
+    return -10;
+}
+```
+
+  </TabItem>
+</Tabs>
+
+The MixinExtras version needs [expressions enabled](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/expressions/#enabling-expressions). It wraps the comparison and passes `-10` as the right operand. Both versions accept `-10` and reject `-11`.
+
+```java title="Result with @ModifyConstant" {1}
+return value >= this.lowerBound(0);
+```
+
+| `Condition` | Source |
+|---|---|
+| `LESS_THAN_ZERO` | `x < 0` |
+| `LESS_THAN_OR_EQUAL_TO_ZERO` | `x <= 0` |
+| `GREATER_THAN_OR_EQUAL_TO_ZERO` | `x >= 0` |
+| `GREATER_THAN_ZERO` | `x > 0` |
+
+## Arguments
+
+| Argument | Type | Default | Purpose |
+|---|---|---|---|
+| `method` | `String[]` | `{}` | [Target selectors](/wiki/cleanroom-mod-development/cleanmix/target-selectors/) |
+| `target` | `Desc[]` | `{}` | [`@Desc`](/wiki/cleanroom-mod-development/cleanmix/annotation/desc/) alternative to `method` |
+| `constant` | `Constant[]` | `{}` | Which literals to match |
+| `slice` | `Slice[]` | `{}` | [`@Slice`](/wiki/cleanroom-mod-development/cleanmix/annotation/slice/)s to search in |
+| `order` | `int` | `10000` | Applies after the default injectors, see [Injector Order](/wiki/cleanroom-mod-development/cleanmix/injector-order/) |
+
+Also takes the [common injector arguments](/wiki/cleanroom-mod-development/cleanmix/annotation/inject/#common-injector-arguments).

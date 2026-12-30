@@ -1,0 +1,252 @@
+---
+title: "Editing Foreign Mixins"
+description: "CleanMix 0.12.0 for Minecraft 1.12.2. Move a handler, change an annotation or cancel a mixin with MixinEdits.of."
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Suppose another mod draws an overlay before every label. You want it to draw once, just after the third label. You can move the existing handler without replacing the rest of the mixin.
+
+`MixinEdits.of` registers a `MixinEdit` for one mixin class. Both types live in `org.spongepowered.asm.mixin.edit`. Add the edit to your [config plugin](/wiki/cleanroom-mod-development/cleanmix/config-plugin/) before the target loads.
+
+<Tabs>
+  <TabItem label="OtherMod's mixin">
+
+```java
+package com.othermod.mixin;
+
+@Mixin(Target.class)
+public abstract class TargetMixin {
+
+    @Inject(method = "render", at = @At(
+            value = "INVOKE",
+            target = "Lcom/example/Target;draw(Ljava/lang/String;)V"))
+    private void onDraw(CallbackInfo ci) {
+        OtherMod.drawOverlay();
+    }
+
+}
+```
+
+  </TabItem>
+  <TabItem label="ExampleMixinPlugin.java">
+
+```java
+@Override
+public void onLoad(String mixinPackage) {
+    MixinEdit edit = MixinEdits.of("com.othermod.mixin.TargetMixin");
+    edit.method("onDraw", method -> method.injector()
+            .set("require", 0)
+            .at(0).set("ordinal", 2).set("shift", At.Shift.AFTER));
+}
+```
+
+  </TabItem>
+  <TabItem label="What applies">
+
+```java {4,5}
+@Inject(method = "render",
+        at = @At(value = "INVOKE",
+                target = "Lcom/example/Target;draw(Ljava/lang/String;)V",
+                ordinal = 2, shift = At.Shift.AFTER),
+        require = 0)
+private void onDraw(CallbackInfo ci) {
+    OtherMod.drawOverlay();
+}
+```
+
+  </TabItem>
+</Tabs>
+
+The two indices count different things. `at(0)` selects the first `@At` on the handler. `ordinal = 2` selects the third matching call in the bytecode. If one call runs three times in a loop, it still counts as one instruction.
+
+:::note[Added in CleanMix 0.9.0]
+Edits work on any mixin, whatever its [compatibility version](/wiki/cleanroom-mod-development/cleanmix/compatibility/).
+:::
+
+## Choosing a change
+
+| You want to | Use |
+|---|---|
+| Stop another mod's mixin from applying | [`cancel()`](#cancelling) |
+| Keep it off some of its targets | [`cancel(targets...)`](#cancelling) |
+| Move an injector, or make it optional | [`method(...)`](#methods-and-fields) with [`injector()`](#annotation-values) |
+| Drop one handler or overwrite | `method(name, MethodEdit::remove)` |
+| Run your code before or around one of its handlers | An injector with [`@Merged`](/wiki/cleanroom-mod-development/cleanmix/target-selectors/#methods-from-other-mixins), no edit needed |
+
+:::tip[Tell the other mod]
+An edit ties your mod to another mod's internals, and it breaks when that mixin changes. Open an issue with the other mod too, so the edit can go away.
+:::
+
+## When edits apply
+
+Make edits from your [config plugin](/wiki/cleanroom-mod-development/cleanmix/config-plugin/)'s `onLoad`. Configs registered together run every plugin's `onLoad` before loading any of their mixins, so an edit made there reaches all of them.
+
+CleanMix reads a fresh copy of a mixin class each time it applies the mixin to a target, and every copy goes through the edits. An edit registered later, such as from a config that loads after the other mod's, still reaches every target that hasn't loaded yet.
+
+:::caution[Loaded classes stay as they are]
+An edit can't reach a class that has already loaded. `MixinEdits.of` logs a warning for each target the mixin has already applied to.
+:::
+
+## Test the edit
+
+Run with both mods and [export the target](/wiki/cleanroom-mod-development/cleanmix/debugging/#exporting-classes). In `render`, look for one call to the overlay handler immediately after the third `draw`. If you see none, check the descriptor and count the matching calls again. During testing, use `require = 1` to catch a missing match.
+
+Run again without the other mod. Registering a rule by class name does not load that class, so the plugin can still start.
+
+## Cancelling
+
+```java wrap
+// Cancel only the Minecraft target of a multi-target mixin.
+MixinEdits.of("com.othermod.mixin.ClientMixin").cancel("net.minecraft.client.Minecraft");
+
+// Cancel a different mixin for every target.
+MixinEdits.of("com.othermod.mixin.TargetMixin").cancel();
+```
+
+| Call | Effect |
+|---|---|
+| `cancel()` | The mixin doesn't load. When it has loaded already, it stops applying to targets that load from now on |
+| `cancel(String... targets)` | The mixin skips those targets and still applies to the rest |
+
+Both log at `INFO`, so the cancel shows up in the log next to the mixin it stopped.
+
+```txt
+[mixin/INFO] Mixin com.othermod.mixin.ClientMixin was cancelled for net.minecraft.client.Minecraft by MixinEdits.of(com.othermod.mixin.ClientMixin, 1000)
+```
+
+:::caution
+The other mod's code may cast to an interface the mixin adds, or call a method it adds. Check the other mod still works without the mixin.
+:::
+
+## Methods and fields
+
+```java wrap
+MixinEdits.of("com.othermod.mixin.TargetMixin")
+        .method("onDraw", MethodEdit::remove)                // every overload named onDraw
+        .method("onTick(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V",
+                m -> m.injector().set("require", 0))         // one overload
+        .field("cache", FieldEdit::remove)
+        .field("count:I", f -> f.annotation(Unique.class).set("silent", true));
+```
+
+| Selector | Matches |
+|---|---|
+| `onDraw` | Every method named `onDraw` |
+| `onDraw(...)V` | The method with that descriptor |
+| `cache` | The field named `cache` |
+| `count:I` | The field `count` of type `int` |
+
+Names are the ones written in the mixin, before any handler is renamed.
+
+| `MethodEdit` | Does |
+|---|---|
+| `remove()` | Removes the method. A removed handler or overwrite doesn't apply |
+| `injector()` | The injector annotation, whichever injector it is |
+| `annotation(Class)` | Any annotation, such as `@Shadow` |
+| `node()` | The ASM `MethodNode`, for anything else |
+
+`FieldEdit` has the same `remove()`, `annotation(Class)` and `node()`.
+
+:::caution
+Remove a field only when no remaining method uses it.
+:::
+
+## Annotation values
+
+Use `AnnotationEdit.of(node)` to wrap an existing ASM annotation. `AnnotationEdit` reads and writes values the way bytecode stores them. `set` returns the same annotation, so calls chain, and `at(index)` moves the chain to that `@At`.
+
+```java wrap
+MixinEdits.of("com.othermod.mixin.TargetMixin")
+        .method("onDraw", method -> {
+            AnnotationEdit inject = method.injector();
+            inject.set("method", new String[] { "renderAll" });
+            inject.at(0).set("shift", At.Shift.AFTER);
+        });
+```
+
+If the injector explicitly declares a slice and its `from` point, use `inject.nested("slice", 0).nested("from", 0).set("ordinal", 1)` to select the second match. The example above has no slice.
+
+| Value | `get` returns | `set` takes |
+|---|---|---|
+| Primitive or `String` | The boxed value | The value |
+| Enum | `String[] { descriptor, name }` | The constant, such as `At.Shift.AFTER` |
+| Class | An ASM `Type` | `Type.getType(Foo.class)` |
+| Array | A `List` | An array or a `List` |
+| Annotation | An `AnnotationNode` | An `AnnotationNode` |
+| Not set in source | `null` | |
+
+| `AnnotationEdit` | Does |
+|---|---|
+| `get(key)` | Reads a value |
+| `set(key, value)` | Writes a value |
+| `at(index)` | The injector's `@At` at `index`. Use `0` for an injector with one `@At` |
+| `nested(key, index)` | Any nested annotation. Use `0` when the value isn't an array |
+| `node()` | The ASM `AnnotationNode` |
+
+:::tip
+Use `require = 0` only if the feature is optional. If the new point stops matching after an update, the other mod's injector skips instead of crashing the game.
+:::
+
+## Priority
+
+Edits run from the lowest priority to the highest, the same way mixins apply. A higher priority edit sees the changes of lower ones, so it has the last word.
+
+```java wrap
+MixinEdits.of("com.othermod.mixin.TargetMixin", 2000) // runs after edits at the default 1000
+        .method("onDraw", m -> m.injector().at(0).set("ordinal", 1));
+```
+
+## Technical details
+
+### Editors for every mixin
+
+`IMixinEditor` sees every mixin, for rules that can't name their mixins up front. Every method has a default, so override only what you need.
+
+```java wrap
+MixinEdits.register(new IMixinEditor() {
+
+    @Override
+    public boolean shouldApply(String mixin, String target) {
+        // Keep every OtherMod mixin out of EntityRenderer
+        return !(mixin.startsWith("com.othermod.mixin.") && target.equals("net.minecraft.client.renderer.EntityRenderer"));
+    }
+
+});
+```
+
+| Method | Called | Use |
+|---|---|---|
+| `getPriority()` | When registered | The order editors run in. Defaults to `1000` |
+| `shouldLoad(String mixin)` | Before a mixin loads | Return `false` to cancel it. A mixin that doesn't load is never read, so this also drops a mixin that would fail to load |
+| `shouldApply(String mixin, String target)` | Before a mixin applies to a target, after its config plugin accepted it | Return `false` to skip that target |
+| `edit(String mixin, ClassNode node)` | For each copy of a mixin class | Change anything in the class |
+
+`MixinEdits.of` returns a `MixinEdit`, which is an `IMixinEditor` too. Its `edit(Consumer<ClassNode>)` changes the whole class of one mixin.
+
+:::caution[What an edit can't change]
+CleanMix reads a mixin's priority before any edit runs, so editing `@Mixin(priority)` does nothing. It reads the targets from the copy made when the mixin loads, so only edits registered before then can change them.
+:::
+
+### Member names
+
+Use the original name for a handler such as `onDraw`. For a Minecraft overwrite or shadow, use the SRG name so the same edit works in a packaged game and in a development environment with SRG mappings.
+
+```java
+MixinEdits.of("com.othermod.mixin.MinecraftMixin")
+        .method("func_71407_l()V", MethodEdit::remove);
+```
+
+This removes the overwrite of `Minecraft.runTick()` from the named mixin. Check that the mod can run without it. CleanMix checks the literal name and names supplied by the environment's remappers. It tries an unspecified owner and the mixin's declared targets. A descriptor must still match exactly.
+
+### Logs and errors
+
+| Message | Cause |
+|---|---|
+| `Mixin X was cancelled by MixinEdits.of(X, 1000)` | `cancel()` stopped it loading |
+| `Mixin X was cancelled for T by ...` | It skipped target `T` |
+| `Mixin X has no member onRender to edit` | `method` or `field` matched nothing. Logged once for each copy |
+| `Mixin X has already applied to T, edits made to it now will not reach it` | The edit came too late for `T` |
+| `IllegalStateException: onTick(...)V is not an injector` | `injector()` on a method with no injector annotation |
+| `IllegalStateException: cache:I has no @Shadow` | `annotation(Class)` didn't find that annotation |
+| `IllegalArgumentException: @Inject has no annotation at at[1]` | `at` or `nested` asked for an index that doesn't exist |

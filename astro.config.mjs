@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
-import { wiki, groovyScript, renderbook } from './src/sidebar.mjs';
+import { wiki, renderbook } from './src/sidebar.mjs';
 import { zhEnabled } from './src/data/flags.mjs';
 import { lastModified } from './src/lib/lastmod.mjs';
 import { figures } from './src/lib/figures.mjs';
@@ -44,14 +44,13 @@ export default defineConfig({
 			plugins: [
 				starlightSidebarTopics(
 					[
-						{ id: 'wiki', label: { en: 'General', 'zh-CN': '通用' }, link: '/wiki/', icon: 'open-book', items: wiki },
-						{ id: 'groovy', label: 'GroovyScript', link: '/groovy-script/', icon: 'pen', items: groovyScript },
+						{ id: 'wiki', label: { en: 'Wiki', 'zh-CN': '通用' }, link: '/wiki/', icon: 'open-book', items: wiki },
 						{ label: 'RenderBook', link: '/renderbook/', icon: 'desktop', items: renderbook },
 						{ label: 'CurseMaven', link: '/curse-maven/', icon: 'puzzle', items: ['curse-maven'] },
 					],
 					{
 						exclude: ['/', '/zh', '/sponsors', '/zh/sponsors', '/articles', '/articles/**/*'],
-						topics: { wiki: ['/wiki/**/*', '/zh/wiki/**/*'], groovy: ['/zh/groovy-script/**/*'] },
+						topics: { wiki: ['/wiki/**/*', '/zh/wiki/**/*', '/groovy-script', '/groovy-script/**/*', '/zh/groovy-script/**/*'] },
 					},
 				),
 			],

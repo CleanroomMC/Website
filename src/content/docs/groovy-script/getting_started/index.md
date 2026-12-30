@@ -14,8 +14,8 @@ While any will do, we recommend using one of the ones listed in [editors](/groov
    depends on it
 4. Launch minecraft without adding any files
 5. GroovyScript will create several files
-    - [`logs/groovy.log`](./groovy_log.md)
-    - [`groovy/runConfig.json`](./run_config.md)
+    - [`logs/groovy.log`](/groovy-script/getting_started/groovy_log/)
+    - [`groovy/runConfig.json`](/groovy-script/getting_started/run_config/)
     - `groovy/postInit/main.groovy` (default script file)
 
 ## Groovy Log
