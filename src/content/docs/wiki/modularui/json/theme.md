@@ -95,7 +95,7 @@ be taken from its parent. If the `parent` property is not set, it defaults to `D
 theme.
 
 After that we have the `defaultWidth`, `defaultHeight`, `color`, `background`, `textColor`,
-`textShadow` and `iconColor` properties. These are fallback properties of [widget themes](#widget-themes). You can put
+`textShadow` and `iconColor` properties. These are fallback properties of [widget themes](/wiki/modularui/json/theme_ref/#fallback-widget-theme). You can put
 any properties that any widget theme can have here. If a widget theme does not have said property it will fall back to
 the top level property if defined. The `defaultWidth` and `defaultHeight` properties determine the default widget size
 if it isn't specified. Note this won't work on every widget. `TextWidget` for example have a default size that is

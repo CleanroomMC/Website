@@ -52,10 +52,10 @@ This will not identify dynamic errors, such as those from [Object Mappers](/groo
 
 ## [Info](/groovy-script/minecraft/commands/info/)
 
-- [`/gs info`](./info.md#info)
-- [`/gs hand`](./info.md#hand)
-- [`/gs looking`](./info.md#looking)
-- [`/gs self`](./info.md#self)
+- [`/gs info`](/groovy-script/minecraft/commands/info/#info)
+- [`/gs hand`](/groovy-script/minecraft/commands/info/#hand)
+- [`/gs looking`](/groovy-script/minecraft/commands/info/#looking)
+- [`/gs self`](/groovy-script/minecraft/commands/info/#self)
 
 There are a large number of possible arguments for each of these commands.
 

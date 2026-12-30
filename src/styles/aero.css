@@ -458,7 +458,7 @@ starlight-tabs [role='tab'][aria-selected='true'] {
 [data-has-hero] .main-frame {
 	background: linear-gradient(180deg, #d4f8f5 0, #9ee9e7 420px, var(--sky-000) 900px);
 }
-:root[data-theme='dark'] [data-has-hero] .main-frame {
+:root[data-theme='dark'][data-has-hero] .main-frame {
 	background: linear-gradient(180deg, #0b2a33 0, #082230 420px, var(--sky-000) 900px);
 }
 

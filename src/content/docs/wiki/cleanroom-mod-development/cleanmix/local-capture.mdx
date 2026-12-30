@@ -1,0 +1,67 @@
+---
+title: "LocalCapture"
+description: "CleanMix 0.12.0 for Minecraft 1.12.2. LocalCapture sets @Inject#locals, which captures the target method's local variables into your handler."
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+`LocalCapture` sets [`@Inject#locals`](/wiki/cleanroom-mod-development/cleanmix/annotation/inject/#capturing-locals), which captures the target method's local variables into your handler.
+
+:::tip[Prefer `@Local`]
+[`@Local`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/local/) captures one local by type, works with many injector types, and can write back. Use it for new code.
+:::
+
+## Workflow
+
+```java title="Target.java"
+public void spawnThing(int x, int y) {
+    int distance = x + y;
+    // ...
+}
+```
+
+<Tabs>
+  <TabItem label="@Local (Recommended)">
+
+```java
+@Inject(method = "spawnThing", at = @At("TAIL"))
+private void onSpawnThing(CallbackInfo ci, @Local(ordinal = 2) int distance) {
+    LOGGER.info("Distance was {}", distance);
+}
+```
+
+  </TabItem>
+  <TabItem label="LocalCapture">
+
+```java title="1. Print"
+// No injection happens. The log shows the locals and a suggested signature.
+@Inject(method = "spawnThing", at = @At("TAIL"), locals = LocalCapture.PRINT)
+private void onSpawnThing(CallbackInfo ci) { }
+```
+
+```java title="2. Capture" wrap
+// Locals go after the CallbackInfo. Stop at the last one you need.
+@Inject(method = "spawnThing", at = @At("TAIL"), locals = LocalCapture.CAPTURE_FAILHARD)
+private void onSpawnThing(int x, int y, CallbackInfo ci, int distance) {
+    LOGGER.info("Distance was {}", distance);
+}
+```
+
+  </TabItem>
+</Tabs>
+
+The two arguments `x` and `y` occupy integer ordinals `0` and `1`. Use `@Local(ordinal = 2)` to capture just `distance`.
+
+## Values
+
+| Value | When the locals don't match |
+|---|---|
+| `NO_CAPTURE` | Nothing is captured. The default |
+| `PRINT` | Doesn't inject. Prints the locals and a suggested signature |
+| `CAPTURE_FAILHARD` | Throws an error at apply time |
+| `CAPTURE_FAILSOFT` | Skips the injection and logs a warning |
+| `CAPTURE_FAILEXCEPTION` | Injects a stub that throws only if that code runs |
+
+:::tip
+Use [`@Surrogate`](/wiki/cleanroom-mod-development/cleanmix/annotation/surrogate/) to supply a second signature when the locals differ between environments.
+:::

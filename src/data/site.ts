@@ -13,8 +13,7 @@ export const site = {
   install: 'https://download.cleanroommc.com/',
   docs: '/wiki/end-user-guide/introduction/',
   nav: [
-    { label: 'General', href: '/wiki/' },
-    { label: 'GroovyScript', href: '/groovy-script/' },
+    { label: 'Wiki', href: '/wiki/' },
     { label: 'RenderBook', href: '/renderbook/' },
     { label: 'CurseMaven', href: '/curse-maven/' },
     { label: 'Articles', href: '/articles/' },
@@ -31,10 +30,12 @@ export const site = {
       ],
     },
     {
-      title: 'General',
+      title: 'Wiki',
       links: [
-        { label: 'End User Guide', href: '/wiki/end-user-guide/introduction/' },
-        { label: 'Mod Development', href: '/wiki/cleanroom-mod-development/porting/' },
+        { label: 'End User Guide', href: '/wiki/end-user-guide/' },
+        { label: 'Cleanroom for Developers', href: '/wiki/cleanroom-mod-development/' },
+        { label: 'Modpack Specific Guides', href: '/wiki/modpack-specific/' },
+        { label: 'GroovyScript', href: '/groovy-script/' },
         { label: 'ModularUI', href: '/wiki/modularui/introduction/' },
         ...(zhEnabled ? [{ label: '简体中文', href: '/zh/' }] : []),
       ],

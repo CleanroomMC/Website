@@ -14,7 +14,7 @@ The `resource` Object Mapper allows you to retrieve a `ResourceLocation`.
 There are three ways to call the `resource` Object Mapper:
 - When two Strings are passed in, the first is the `namespace` and the second will be the `path`.
 - When only one String is passed in, if there is a colon `:` then it is split by the colon into the same `namespace` and `path`.
-- If there is only one String, it will be interpreted as the `path`, and the [GroovyScript `packid`](../getting_started/run_config.md#packid) will be used as the `namespace`.
+- If there is only one String, it will be interpreted as the `path`, and the [GroovyScript `packid`](/groovy-script/getting_started/run_config/#packid) will be used as the `namespace`.
 
 Using only a single `String` separating the `namespace` and `path` with a colon `:` is the canonical form.
 
@@ -24,7 +24,7 @@ Using only a single `String` separating the `namespace` and `path` with a colon 
 In some other places, when omitting the `namespace` from the `ResourceLocation`,
 `minecraft` will be used as the default `namespace`.
 
-This is not the case in GroovyScript, and the [GroovyScript `packid`](../getting_started/run_config.md#packid) is used instead.
+This is not the case in GroovyScript, and the [GroovyScript `packid`](/groovy-script/getting_started/run_config/#packid) is used instead.
 
 </details>
 

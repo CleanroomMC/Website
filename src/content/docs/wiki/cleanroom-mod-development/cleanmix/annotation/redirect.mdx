@@ -1,0 +1,186 @@
+---
+title: "@Redirect"
+description: "CleanMix 0.12.0 for Minecraft 1.12.2. @Redirect replaces one instruction with a call to your handler."
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+`@Redirect` replaces one instruction with a call to your handler. It works on method calls, field reads and writes, `new`, and `instanceof`.
+
+:::tip[Prefer MixinExtras]
+Prefer MixinExtras' [`@WrapOperation`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/wrap-operation/) when you need to run code around an operation. Call `original.call(...)` to let other wrappers run. For a narrower change, pick the matching injector below.
+
+| Goal | Use |
+|---|---|
+| Wrap or replace a call, field access, `new` or `instanceof` | [`@WrapOperation`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/wrap-operation/) |
+| Decide whether a `void` call or field write happens | [`@WrapWithCondition`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/wrap-with-condition/) |
+| Swap the receiver | [`@ModifyReceiver`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/modify-receiver/) |
+| Adjust a result | [`@ModifyExpressionValue`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/modify-expression-value/) |
+:::
+
+```java title="Target.java"
+public void tick() {
+    int result = this.compute(1, 2);
+}
+```
+
+<Tabs>
+  <TabItem label="@ModifyExpressionValue (Recommended)">
+
+```java
+@ModifyExpressionValue(method = "tick",
+        at = @At(value = "INVOKE", target = "Lcom/example/Target;compute(II)I"))
+private int computeTwice(int result) {
+    return result * 2;
+}
+```
+
+  </TabItem>
+  <TabItem label="@Redirect">
+
+```java wrap
+@Redirect(method = "tick", at = @At(value = "INVOKE", target = "Lcom/example/Target;compute(II)I"))
+private int computeTwice(Target instance, int a, int b) {
+    return instance.compute(a, b) * 2;
+}
+```
+
+  </TabItem>
+  <TabItem label="@WrapOperation">
+
+```java wrap
+@WrapOperation(method = "tick",
+        at = @At(value = "INVOKE", target = "Lcom/example/Target;compute(II)I"))
+private int computeTwice(Target instance, int a, int b, Operation<Integer> original) {
+    return original.call(instance, a, b) * 2;
+}
+```
+
+  </TabItem>
+</Tabs>
+
+All three handlers double the result. Use `@ModifyExpressionValue` if you only need the number. Use `@WrapOperation` if you also need to control the call.
+
+```java title="Result with @Redirect" {2}
+public void tick() {
+    int result = this.computeTwice(this, 1, 2);
+}
+```
+
+## Handler signatures
+
+Every handler may also take the target method's arguments at the end.
+
+| Redirecting | Handler |
+|---|---|
+| Instance call `obj.bar(a, b)` | `R handler(Owner obj, A a, B b)` |
+| Static call `Foo.bar(a, b)` | `static R handler(A a, B b)` |
+| `GETFIELD` | `T handler(Owner obj)` |
+| `GETSTATIC` | `static T handler()` |
+| `PUTFIELD` | `void handler(Owner obj, T value)` |
+| `PUTSTATIC` | `static void handler(T value)` |
+| Array read, `args = "array=get"` | `E handler(E[] array, int index)` |
+| Array write, `args = "array=set"` | `void handler(E[] array, int index, E value)` |
+| Array length, `args = "array=length"` | `int handler(E[] array)` |
+| `new Foo(a, b)` | `Foo handler(A a, B b)`, never returning `null` |
+| `instanceof`, as a result | `boolean handler(Object ref, Class<?> type)` |
+| `instanceof`, as a new type | `Class<?> handler(Object ref, Class<?> type)` |
+
+:::tip
+A call made before `super(...)` in a constructor needs a `static` handler, since `this` doesn't exist yet.
+:::
+
+## Examples
+
+### Clamp a field write
+
+<Tabs>
+  <TabItem label="@WrapOperation (Recommended)">
+
+```java wrap
+@WrapOperation(method = "takeDamage",
+               at = @At(value = "FIELD", target = "Lcom/example/Target;health:I", opcode = Opcodes.PUTFIELD))
+private void clampHealth(Target instance, int value, Operation<Void> original) {
+    original.call(instance, Math.max(0, value));
+}
+```
+
+  </TabItem>
+  <TabItem label="@Redirect">
+
+```java wrap
+@Redirect(method = "takeDamage",
+          at = @At(value = "FIELD", target = "Lcom/example/Target;health:I", opcode = Opcodes.PUTFIELD))
+private void clampHealth(Target instance, int value) {
+    instance.health = Math.max(0, value);
+}
+```
+
+  </TabItem>
+</Tabs>
+
+### Scale a new particle
+
+<Tabs>
+  <TabItem label="@WrapOperation (Recommended)">
+
+```java wrap
+@WrapOperation(method = "spawn", at = @At(value = "NEW", target = "(FFF)Lcom/example/Particle;"))
+private Particle biggerParticle(float x, float y, float z, Operation<Particle> original) {
+    Particle particle = original.call(x, y, z);
+    particle.setScale(2.0F);
+    return particle;
+}
+```
+
+  </TabItem>
+  <TabItem label="@Redirect">
+
+```java wrap
+@Redirect(method = "spawn", at = @At(value = "NEW", target = "(FFF)Lcom/example/Particle;"))
+private Particle biggerParticle(float x, float y, float z) {
+    Particle particle = new Particle(x, y, z);
+    particle.setScale(2.0F);
+    return particle;
+}
+```
+
+  </TabItem>
+</Tabs>
+
+### Extend an instanceof check
+
+<Tabs>
+  <TabItem label="@WrapOperation (Recommended)">
+
+```java wrap
+@WrapOperation(method = "process", constant = @Constant(classValue = Player.class))
+private boolean includeFakePlayers(Object obj, Operation<Boolean> original) {
+    return original.call(obj) || obj instanceof FakePlayer;
+}
+```
+
+  </TabItem>
+  <TabItem label="@Redirect">
+
+```java wrap
+@Redirect(method = "process", at = @At(value = "CONSTANT", args = "classValue=com/example/Player"))
+private boolean includeFakePlayers(Object ref, Class<?> type) {
+    return ref instanceof Player || ref instanceof FakePlayer;
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## Arguments
+
+| Argument | Type | Default | Purpose |
+|---|---|---|---|
+| `method` | `String[]` | `{}` | [Target selectors](/wiki/cleanroom-mod-development/cleanmix/target-selectors/) for the methods holding the instruction |
+| `target` | `Desc[]` | `{}` | [`@Desc`](/wiki/cleanroom-mod-development/cleanmix/annotation/desc/) alternative to `method` |
+| `at` | `At[]` | required | The instruction to replace |
+| `slice` | `Slice[]` | `{}` | [`@Slice`](/wiki/cleanroom-mod-development/cleanmix/annotation/slice/)s that narrow `at` |
+| `order` | `int` | `10000` | Applies after the default injectors, see [Injector Order](/wiki/cleanroom-mod-development/cleanmix/injector-order/) |
+
+Also takes the [common injector arguments](/wiki/cleanroom-mod-development/cleanmix/annotation/inject/#common-injector-arguments).

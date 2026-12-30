@@ -1,0 +1,132 @@
+---
+title: "@Shadow"
+description: "CleanMix 0.12.0 for Minecraft 1.12.2. @Shadow declares a stand-in for a field or method that already exists on the target."
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+`@Shadow` declares a stand-in for a field or method that already exists on the target. You use it like the real member, and CleanMix points every use at the target's own member when it applies.
+
+<Tabs>
+  <TabItem label="Target.java">
+
+```java
+public class Target {
+
+    private static int instances;
+    private String name = "Steve";
+    protected int health = 20;
+
+    private void heal(int amount) { /* ... */ }
+
+    public void tick() { /* ... */ }
+
+}
+```
+
+  </TabItem>
+  <TabItem label="TargetMixin.java">
+
+```java
+@Mixin(Target.class)
+abstract class TargetMixin {
+
+    @Shadow private static int instances;
+    @Shadow private String name;
+    @Shadow protected int health;
+
+    @Shadow
+    private void heal(int amount) {
+        throw new AssertionError();
+    }
+
+    @Inject(method = "tick", at = @At("HEAD"))
+    private void healLowHealth(CallbackInfo ci) {
+        if (this.health < 5) {
+            this.heal(1); // calls Target.heal
+        }
+    }
+
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## Fields
+
+Leave shadow fields uninitialised. Java compiles an instance field initialiser into the constructor. CleanMix can merge that assignment into the target constructor, overwriting the target's value. Here the target keeps `"Steve"` because the shadow makes no assignment.
+
+```java
+@Shadow private String name;
+```
+
+A `final` field needs [`@Final`](/wiki/cleanroom-mod-development/cleanmix/annotation/final/). Add [`@Mutable`](/wiki/cleanroom-mod-development/cleanmix/annotation/mutable/) as well when you assign it.
+
+## Methods
+
+Give a shadow method a body that throws. The body is a placeholder. CleanMix resolves calls to the target method when it applies the mixin.
+
+```java
+@Shadow
+public int getHealth() {
+    throw new AssertionError();
+}
+```
+
+In an `abstract` mixin, non-private shadows can be `abstract` instead.
+
+```java
+@Shadow
+public abstract int getHealth();
+```
+
+:::tip
+Private methods can't be `abstract`. A throwing body makes accidental calls to the placeholder easy to spot.
+:::
+
+## Name clashes
+
+Java rejects two methods that differ only in return type. `prefix` lets the shadow use a different name in source. CleanMix strips the prefix when it applies.
+
+<Tabs>
+  <TabItem label="Target.java">
+
+```java
+public class Target {
+
+    protected String describe(String argument) { return "Item " + argument; }
+
+}
+```
+
+  </TabItem>
+  <TabItem label="TargetMixin.java">
+
+```java
+@Mixin(Target.class)
+abstract class TargetMixin implements IDescribable {
+
+    // Shadows Target.describe(String)
+    @Shadow(prefix = "target$")
+    protected abstract String target$describe(String argument);
+
+    // IDescribable.describe(String) returns int, which would clash in source
+    @Override
+    public int describe(String argument) {
+        return this.target$describe(argument).length();
+    }
+
+}
+```
+
+  </TabItem>
+</Tabs>
+
+## Arguments
+
+| Argument | Type | Default | Purpose |
+|---|---|---|---|
+| `prefix` | `String` | `"shadow$"` | Prefix stripped from the member name when applied |
+| `aliases` | `String[]` | `{}` | Other names to try, for synthetic members or members renamed by other transformers |
+| `remap` | `boolean` | `true` | Set `false` for members that aren't obfuscated, such as another mod's |

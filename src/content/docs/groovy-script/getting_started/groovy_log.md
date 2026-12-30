@@ -12,7 +12,7 @@ and `[Minecraft instance path]/logs/groovy_server.log` for servers.
 
 ## Clean Reloading
 
-When the [`/gs reload` command](../minecraft/commands/index.md#reload) is run to [reload](/groovy-script/getting_started/reloading/)
+When the [`/gs reload` command](/groovy-script/minecraft/commands/#reload) is run to [reload](/groovy-script/getting_started/reloading/)
 the `postInit` script files, you can pass `--clean` as an argument to remove the previously logged information.
 
 This can help improve readability of the log file, yet may hide errors that still have an impact on your game.
@@ -37,7 +37,7 @@ Called via `log.debug(msg)`, this indicates that the information is
 detailed information about the system for debugging purposes and is not important for regular use.
 
 Logging on the debug channel will not be added to the `groovy.log` file unless
-the [debug](/groovy-script/getting_started/run_config/#debug) option in the [`runConfig.json`](./run_config.md) is enabled.
+the [debug](/groovy-script/getting_started/run_config/#debug) option in the [`runConfig.json`](/groovy-script/getting_started/run_config/) is enabled.
 
 ### Info
 
@@ -71,7 +71,7 @@ making identifying the issue significantly easier.
 
 ## Debug
 
-When the [debug](/groovy-script/getting_started/run_config/#debug) setting of the [`runConfig.json`](./run_config.md) is enabled,
+When the [debug](/groovy-script/getting_started/run_config/#debug) setting of the [`runConfig.json`](/groovy-script/getting_started/run_config/) is enabled,
 messages logged to the debug channel will be printed to the log file.
 
 These messages are typically things that are helpful in tracking what causes a problem,

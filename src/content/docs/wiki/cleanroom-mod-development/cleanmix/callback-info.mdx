@@ -1,0 +1,81 @@
+---
+title: "CallbackInfo"
+description: "CleanMix 0.12.0 for Minecraft 1.12.2. Every @Inject handler receives a CallbackInfo."
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Every [`@Inject`](/wiki/cleanroom-mod-development/cleanmix/annotation/inject/) handler receives a `CallbackInfo`. With `cancellable = true`, it can stop the target method.
+
+| Target returns | Handler takes |
+|---|---|
+| `void` | `CallbackInfo ci` |
+| A value | `CallbackInfoReturnable<R> cir`, with `R` boxed, such as `Integer` |
+
+## Cancelling
+
+```java title="void target"
+@Inject(method = "openMenu", at = @At("HEAD"), cancellable = true)
+private void blockLockedMenu(CallbackInfo ci) {
+    if (ExampleMod.isMenuLocked()) {
+        ci.cancel();
+    }
+}
+```
+
+### Override a return value
+
+<Tabs>
+  <TabItem label="@ModifyReturnValue (Recommended)">
+
+```java
+@ModifyReturnValue(method = "getMaxHealth", at = @At("RETURN"))
+private int forceMaxHealth(int original) {
+    return ExampleMod.isHardcore() ? 10 : original;
+}
+```
+
+  </TabItem>
+  <TabItem label="@Inject">
+
+```java
+@Inject(method = "getMaxHealth", at = @At("HEAD"), cancellable = true)
+private void forceMaxHealth(CallbackInfoReturnable<Integer> cir) {
+    if (ExampleMod.isHardcore()) {
+        cir.setReturnValue(10); // also cancels
+    }
+}
+```
+
+  </TabItem>
+</Tabs>
+
+Both versions return `10` in hardcore mode. Only the `HEAD` callback skips the original calculation.
+
+```java title="Result with @Inject" ins={2,3,4} wrap
+public int getMaxHealth() {
+    CallbackInfoReturnable<Integer> cir = new CallbackInfoReturnable<>("getMaxHealth", true);
+    this.forceMaxHealth(cir);
+    if (cir.isCancelled()) return cir.getReturnValue();
+    return 20;
+}
+```
+
+:::caution
+`cancel()` and `setReturnValue()` throw `CancellationException` unless the injector sets `cancellable = true`.
+:::
+
+:::tip[Prefer MixinExtras for return values]
+Use [`@ModifyReturnValue`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/modify-return-value/) to adjust a result. Calling `setReturnValue` returns early and can skip later callbacks. [`@Cancellable`](/wiki/cleanroom-mod-development/cleanmix/annotation/mixinextras/cancellable/) gives other injectors a `CallbackInfo`.
+:::
+
+## Methods
+
+| Method | On | Purpose |
+|---|---|---|
+| `getId()` | Both | The injector's `id`, or the target method's name |
+| `isCancellable()` | Both | Whether the injector set `cancellable = true` |
+| `isCancelled()` | Both | Whether something cancelled already |
+| `cancel()` | Both | Return from the target method at this point |
+| `getReturnValue()` | `CallbackInfoReturnable` | The value the method is returning, at `RETURN` points |
+| `setReturnValue(R)` | `CallbackInfoReturnable` | Return this value, and cancel |

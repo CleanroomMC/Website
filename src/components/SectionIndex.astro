@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+
+const { sidebar, id } = Astro.locals.starlightRoute;
+type Entries = typeof sidebar;
+interface Props {
+  entries?: Entries;
+}
+
+function section(items: Entries): Entries {
+  for (const item of items) {
+    if (item.type === 'link' && item.isCurrent) return items;
+    if (item.type === 'group') {
+      const match = section(item.entries);
+      if (match.length) return match;
+    }
+  }
+  return [];
+}
+
+const links = Astro.props.entries ?? section(sidebar);
+const extra = Astro.props.entries ? [] : await getCollection('docs', (page) =>
+  page.id.startsWith(id + '/') && !page.data.draft && !page.data.sidebar.hidden
+);
+
+function listed(items: Entries, href: string): boolean {
+  return items.some((item) => item.type === 'link' ? item.href === href : listed(item.entries, href));
+}
+---
+
+<ul>
+  {links.map((item) => item.type === 'group' ? (
+    <li><strong>{item.label}</strong><Astro.self entries={item.entries} /></li>
+  ) : !item.isCurrent && (
+    <li><a href={item.href}>{item.label}</a></li>
+  ))}
+  {extra.map(({ id, data }) => !listed(links, '/' + id + '/') && (
+    <li><a href={`/${id}/`}>{data.sidebar.label ?? data.title}</a></li>
+  ))}
+</ul>

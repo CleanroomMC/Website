@@ -1,15 +1,24 @@
 ---
+import { getCollection } from 'astro:content';
 import { modpacks } from '../data/modpacks.mjs';
 
-const base = '/wiki/modpack-specific/';
+const base = 'wiki/modpack-specific/';
+const guides = await getCollection('docs', ({ id, data }) =>
+	id.startsWith(base) && !data.draft && !data.sidebar.hidden
+);
+const packs = guides.map(({ id, data }) => ({
+	id,
+	name: data.sidebar.label ?? data.title,
+	icon: modpacks.find((pack) => base + pack.slug === id)?.icon,
+})).sort((a, b) => a.name.localeCompare(b.name));
 ---
 
 <ul class="mp-grid not-content">
 	{
-		modpacks.map((p) => (
+		packs.map((p) => (
 			<li>
-				<a class="mp-card" href={`${base}${p.slug}/`}>
-					<img src={p.icon} alt="" width="64" height="64" loading="lazy" decoding="async" />
+				<a class="mp-card" href={`/${p.id}/`}>
+					{p.icon && <img src={p.icon} alt="" width="64" height="64" loading="lazy" decoding="async" />}
 					<span>{p.name}</span>
 				</a>
 			</li>

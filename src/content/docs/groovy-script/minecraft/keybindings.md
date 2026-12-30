@@ -6,7 +6,7 @@ description: This pages describes the various keybindings that GroovyScript adds
 GroovyScript adds a few keybindings to the game for various purposes -
 mainly to make developing easier.
 
-Keybindings will default to being unbound if [debug is disabled in the `runConfig.json`](../getting_started/run_config.md#debug).
+Keybindings will default to being unbound if [debug is disabled in the `runConfig.json`](/groovy-script/getting_started/run_config/#debug).
 This is to avoid adding conflicting keybindings for players who will never use them.
 <br>
 The keybinds on this page only represent the default if debug is enabled.

@@ -28,7 +28,7 @@ There are two ways to do that:
     - `new ResourceLocation('namespace:path')`
     - `new ResourceLocation('namespace', 'path')`
     - `new ResourceLocation('path')` (defaults to `minecraft` namespace)
-2. Using the [`resource` Object Mapper](./vanilla_object_mappers.md#resource)
+2. Using the [`resource` Object Mapper](/groovy-script/minecraft/vanilla_object_mappers/#resource)
     - `resource('namespace:path')`
     - `resource('namespace', 'path')`
     - `resource('path')` (defaults to the pack id specified in the run config (see [here](/groovy-script/getting_started/#run-config)))
@@ -103,7 +103,7 @@ It's similar for `"parent": "block/cube_all"` except it points to another model.
 
 Resource locations are also used as identifiers for game registry entries for example items.
 
-When you use the [`item` Object Mapper](./vanilla_object_mappers.md#item) you do something like `item('minecraft:iron_ingot')`.
+When you use the [`item` Object Mapper](/groovy-script/minecraft/vanilla_object_mappers/#itemstack) you do something like `item('minecraft:iron_ingot')`.
 `'minecraft:iron_ingot'` is a Resource Location, except it doesn't point to a resource.
 For game objects like items the Resource Location is also referred to as the registry name.
 
