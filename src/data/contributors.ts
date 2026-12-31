@@ -19,6 +19,7 @@ export const contributors: Contributor[] = [
 	{ name: 'Vojtěch Šokala', avatar: 'https://avatars.githubusercontent.com/u/76536452?v=4' },
 	{ name: 'Rad', github: 'Radk6', avatar: 'https://avatars.githubusercontent.com/u/10137?v=4' },
 	{ name: 'Mari', github: 'BriefMarigold4', avatar: 'https://avatars.githubusercontent.com/u/90279022?v=4' },
+	{ name: 'tttsaurus', github: 'tttsaurus', aliases: ['thesaurus'], avatar: 'https://avatars.githubusercontent.com/u/72607439?v=4' },
 ];
 
 export function findContributor(name: string) {
